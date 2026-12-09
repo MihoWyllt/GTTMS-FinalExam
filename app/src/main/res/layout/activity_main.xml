@@ -4,9 +4,9 @@
     android:layout_height="match_parent"
     android:orientation="vertical">
 
-    <!-- ========================================================= -->
-    <!-- FEATURE 1 & 2 ENTRY: LOGIN SCREEN (Matches Figma Landing) -->
-    <!-- ========================================================= -->
+    <!-- ================================================================== -->
+    <!-- 1. LOGIN SCREEN (Matches GTTMS-APP AuthScreens.LoginScreen)        -->
+    <!-- ================================================================== -->
     <ScrollView
         android:id="@+id/sectionLogin"
         android:layout_width="match_parent"
@@ -20,121 +20,184 @@
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:paddingHorizontal="28dp"
-            android:paddingTop="48dp"
+            android:paddingHorizontal="31dp"
+            android:paddingTop="56dp"
             android:paddingBottom="32dp">
 
             <ImageView
                 android:id="@+id/ivLoginLogo"
-                android:layout_width="280dp"
-                android:layout_height="125dp"
+                android:layout_width="match_parent"
+                android:layout_height="133dp"
                 android:contentDescription="GTTMS Logo"
                 android:scaleType="fitCenter"
                 android:src="@drawable/gttms_logo" />
 
-            <TextView
+            <!-- Role Selector Pill (Resident / Guest vs Driver) -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="West Bank Road • Barangay San Andres"
-                android:textColor="#DDE2FF"
-                android:textSize="13sp" />
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_role_pill_container"
+                android:orientation="horizontal"
+                android:padding="4dp">
+
+                <Button
+                    android:id="@+id/btnLoginRoleResident"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_role_chip_selected"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="14dp"
+                    android:stateListAnimator="@null"
+                    android:text="Resident / Guest"
+                    android:textAllCaps="false"
+                    android:textColor="#1113A2"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnLoginRoleDriver"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@android:color/transparent"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="14dp"
+                    android:stateListAnimator="@null"
+                    android:text="Driver"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <EditText
                 android:id="@+id/etLoginUsername"
                 android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:layout_marginTop="28dp"
+                android:layout_height="62dp"
+                android:layout_marginTop="22dp"
                 android:background="@drawable/bg_figma_pill_input"
+                android:fontFamily="@font/karla_regular"
                 android:hint="Username"
                 android:inputType="text"
-                android:paddingHorizontal="22dp"
+                android:paddingHorizontal="24dp"
+                android:singleLine="true"
                 android:textColor="#000000"
-                android:textColorHint="#88000000"
+                android:textColorHint="#99000000"
                 android:textSize="15sp" />
 
             <EditText
                 android:id="@+id/etLoginPassword"
                 android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:layout_marginTop="16dp"
+                android:layout_height="62dp"
+                android:layout_marginTop="24dp"
                 android:background="@drawable/bg_figma_pill_input"
+                android:fontFamily="@font/karla_regular"
                 android:hint="Password"
                 android:inputType="textPassword"
-                android:paddingHorizontal="22dp"
+                android:paddingHorizontal="24dp"
+                android:singleLine="true"
                 android:textColor="#000000"
-                android:textColorHint="#88000000"
+                android:textColorHint="#99000000"
                 android:textSize="15sp" />
 
-            <EditText
-                android:id="@+id/etLoginRole"
-                android:layout_width="match_parent"
-                android:layout_height="58dp"
+            <TextView
+                android:id="@+id/tvForgotPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/bg_figma_pill_input"
-                android:hint="Role (Resident or Driver)"
-                android:inputType="text"
-                android:paddingHorizontal="22dp"
-                android:textColor="#000000"
-                android:textColorHint="#88000000"
+                android:fontFamily="@font/karla_regular"
+                android:text="Forgot Your Password?"
+                android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
             <Button
                 android:id="@+id/btnLogin"
                 android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:layout_marginTop="22dp"
+                android:layout_height="62dp"
+                android:layout_marginTop="16dp"
                 android:background="@drawable/bg_figma_auth_btn"
+                android:fontFamily="@font/montserrat_regular"
+                android:stateListAnimator="@null"
                 android:text="LOGIN"
                 android:textColor="#FFFFFF"
-                android:textSize="22sp"
+                android:textSize="23sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvLoginOutput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/karla_regular"
                 android:gravity="center"
-                android:text="Enter your credentials or Sign-Up to access GTTMS.\n(Demo: resident / gttms123 or driver / truck17)"
-                android:textColor="#FFFFFF"
+                android:text="Demo: resident / gttms123  •  driver / truck17"
+                android:textColor="#E2E8F0"
                 android:textSize="13sp" />
 
             <LinearLayout
+                android:id="@+id/layoutLoginBottomLinks"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:gravity="center"
-                android:orientation="horizontal">
+                android:layout_marginTop="14dp"
+                android:orientation="vertical">
 
-                <Button
-                    android:id="@+id/btnGoToSignUp"
-                    android:layout_width="0dp"
-                    android:layout_height="44dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_button_secondary"
-                    android:text="SIGN-UP"
-                    android:textColor="#1113A2"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btnContinueGuest"
-                    android:layout_width="0dp"
-                    android:layout_height="44dp"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_figma_auth_btn"
-                    android:text="GUEST MODE"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/karla_regular"
+                    android:text="Don’t Have an Account?"
                     android:textColor="#FFFFFF"
-                    android:textStyle="bold" />
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnGoToSignUp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/karla_regular"
+                        android:paddingVertical="4dp"
+                        android:text="Sign-Up"
+                        android:textColor="#FFFFFF"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvLoginOrLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/karla_regular"
+                        android:text="  or  "
+                        android:textColor="#FFFFFF"
+                        android:textSize="16sp" />
+
+                    <TextView
+                        android:id="@+id/btnContinueGuest"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/karla_regular"
+                        android:paddingVertical="4dp"
+                        android:text="Continue as Guest"
+                        android:textColor="#FFFFFF"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
 
-    <!-- ========================================================= -->
-    <!-- FEATURE 1: RESIDENT REGISTRATION (Matches Figma Sign-Up)   -->
-    <!-- ========================================================= -->
+    <!-- ================================================================== -->
+    <!-- 2. SIGN-UP SCREEN (Matches GTTMS-APP AuthScreens.SignUpScreen)     -->
+    <!-- ================================================================== -->
     <ScrollView
         android:id="@+id/sectionSignUp"
         android:layout_width="match_parent"
@@ -148,84 +211,135 @@
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:paddingHorizontal="28dp"
-            android:paddingTop="36dp"
+            android:paddingHorizontal="31dp"
+            android:paddingTop="44dp"
             android:paddingBottom="32dp">
 
             <ImageView
                 android:id="@+id/ivSignUpLogo"
-                android:layout_width="250dp"
-                android:layout_height="112dp"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
                 android:contentDescription="GTTMS Logo"
                 android:scaleType="fitCenter"
                 android:src="@drawable/gttms_logo" />
 
+            <!-- Registration Role Selector (Resident or Driver) -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_role_pill_container"
+                android:orientation="horizontal"
+                android:padding="4dp">
+
+                <Button
+                    android:id="@+id/btnRegRoleResident"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_role_chip_selected"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="18dp"
+                    android:stateListAnimator="@null"
+                    android:text="Resident"
+                    android:textAllCaps="false"
+                    android:textColor="#1113A2"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnRegRoleDriver"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@android:color/transparent"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingHorizontal="18dp"
+                    android:stateListAnimator="@null"
+                    android:text="Driver"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
             <EditText
                 android:id="@+id/etRegUsername"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
+                android:layout_height="58dp"
                 android:layout_marginTop="18dp"
                 android:background="@drawable/bg_figma_pill_input"
+                android:fontFamily="@font/karla_regular"
                 android:hint="Username"
                 android:inputType="text"
-                android:paddingHorizontal="22dp"
+                android:paddingHorizontal="24dp"
+                android:singleLine="true"
                 android:textColor="#000000"
-                android:textColorHint="#88000000"
+                android:textColorHint="#99000000"
                 android:textSize="15sp" />
 
             <EditText
                 android:id="@+id/etRegPassword"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="12dp"
+                android:layout_height="58dp"
+                android:layout_marginTop="14dp"
                 android:background="@drawable/bg_figma_pill_input"
-                android:hint="Password (min. 6 characters)"
+                android:fontFamily="@font/karla_regular"
+                android:hint="Password"
                 android:inputType="textPassword"
-                android:paddingHorizontal="22dp"
+                android:paddingHorizontal="24dp"
+                android:singleLine="true"
                 android:textColor="#000000"
-                android:textColorHint="#88000000"
+                android:textColorHint="#99000000"
                 android:textSize="15sp" />
 
             <EditText
                 android:id="@+id/etRegConfirmPassword"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="12dp"
+                android:layout_height="58dp"
+                android:layout_marginTop="14dp"
                 android:background="@drawable/bg_figma_pill_input"
+                android:fontFamily="@font/karla_regular"
                 android:hint="Confirm Password"
                 android:inputType="textPassword"
-                android:paddingHorizontal="22dp"
+                android:paddingHorizontal="24dp"
+                android:singleLine="true"
                 android:textColor="#000000"
-                android:textColorHint="#88000000"
+                android:textColorHint="#99000000"
                 android:textSize="15sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="12dp"
+                android:layout_height="58dp"
+                android:layout_marginTop="14dp"
                 android:background="@drawable/bg_figma_pill_input"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="22dp">
+                android:paddingHorizontal="24dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/karla_regular"
                     android:text="+63"
                     android:textColor="#000000"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    android:textSize="15sp" />
 
                 <EditText
                     android:id="@+id/etRegPhone"
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_marginStart="8dp"
+                    android:layout_weight="1"
                     android:background="@android:color/transparent"
-                    android:hint="Phone Number (9XXXXXXXXX)"
+                    android:fontFamily="@font/karla_regular"
+                    android:hint="Phone Number"
                     android:inputType="phone"
+                    android:maxLength="10"
+                    android:singleLine="true"
                     android:textColor="#000000"
-                    android:textColorHint="#88000000"
+                    android:textColorHint="#99000000"
                     android:textSize="15sp" />
             </LinearLayout>
 
@@ -233,32 +347,86 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:fontFamily="@font/montserrat_regular"
                 android:text="4-Pin OTP"
                 android:textColor="#FFFFFF"
-                android:textSize="20sp"
+                android:textSize="22sp"
                 android:textStyle="bold" />
 
-            <EditText
-                android:id="@+id/etRegOtp"
-                android:layout_width="180dp"
-                android:layout_height="56dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_otp_box"
-                android:gravity="center"
-                android:hint="1 2 3 4"
-                android:inputType="number"
-                android:maxLength="4"
-                android:textColor="#000000"
-                android:textColorHint="#88000000"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etRegOtp1"
+                    android:layout_width="60dp"
+                    android:layout_height="68dp"
+                    android:background="@drawable/bg_otp_box"
+                    android:fontFamily="@font/montserrat_regular"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:singleLine="true"
+                    android:textColor="#000000"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etRegOtp2"
+                    android:layout_width="60dp"
+                    android:layout_height="68dp"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_otp_box"
+                    android:fontFamily="@font/montserrat_regular"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:singleLine="true"
+                    android:textColor="#000000"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etRegOtp3"
+                    android:layout_width="60dp"
+                    android:layout_height="68dp"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_otp_box"
+                    android:fontFamily="@font/montserrat_regular"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:singleLine="true"
+                    android:textColor="#000000"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etRegOtp4"
+                    android:layout_width="60dp"
+                    android:layout_height="68dp"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_otp_box"
+                    android:fontFamily="@font/montserrat_regular"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:singleLine="true"
+                    android:textColor="#000000"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <Button
                 android:id="@+id/btnSignUp"
                 android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:layout_marginTop="20dp"
+                android:layout_height="62dp"
+                android:layout_marginTop="24dp"
                 android:background="@drawable/bg_figma_auth_btn"
+                android:fontFamily="@font/montserrat_regular"
+                android:stateListAnimator="@null"
                 android:text="SIGN-UP"
                 android:textColor="#FFFFFF"
                 android:textSize="22sp"
@@ -268,208 +436,1567 @@
                 android:id="@+id/tvRegOutput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/karla_regular"
                 android:gravity="center"
-                android:text="Complete your details and 4-Pin OTP to register."
-                android:textColor="#FFFFFF"
+                android:text="Complete your details and enter a 4-digit OTP."
+                android:textColor="#E2E8F0"
                 android:textSize="13sp" />
 
-            <Button
+            <TextView
                 android:id="@+id/btnBackToLogin"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/bg_button_secondary"
-                android:paddingHorizontal="20dp"
-                android:text="BACK TO LOGIN"
-                android:textColor="#1113A2"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/karla_regular"
+                android:paddingVertical="4dp"
+                android:text="Already have an account? Login"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </ScrollView>
 
-    <!-- ========================================================= -->
-    <!-- FEATURE 3: TRUCK TRACKER & ETA MONITOR (Figma Map Pop-up)  -->
-    <!-- ========================================================= -->
-    <ScrollView
-        android:id="@+id/sectionTracker"
+    <!-- ================================================================== -->
+    <!-- 3. MAIN WORKSPACE (Map + Schedule + Settings + Bottom Nav Bar)     -->
+    <!-- ================================================================== -->
+    <LinearLayout
+        android:id="@+id/sectionMain"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#F4F6FB"
-        android:fillViewport="true"
+        android:background="#FFFFFF"
+        android:orientation="vertical"
         android:visibility="gone">
 
-        <LinearLayout
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:layout_height="0dp"
+            android:layout_weight="1">
 
-            <!-- Active Session Top Banner -->
-            <LinearLayout
+            <!-- ====================== TAB 1: MAP SCREEN ====================== -->
+            <FrameLayout
+                android:id="@+id/tabMap"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_card"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="14dp">
+                android:layout_height="match_parent"
+                android:visibility="visible">
 
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="West Bank Road Map"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/map_bg" />
+
+                <ImageView
+                    android:layout_width="320dp"
+                    android:layout_height="430dp"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="36dp"
+                    android:layout_marginBottom="64dp"
+                    android:contentDescription="Collection Route Overlay"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/route_line" />
+
+                <!-- GPS Broadcast Pill for Active Driver Route -->
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:id="@+id/pillGpsBroadcast"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_marginTop="28dp"
+                    android:background="@drawable/bg_gps_pill"
+                    android:elevation="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="7dp"
+                    android:visibility="gone">
+
+                    <View
+                        android:layout_width="9dp"
+                        android:layout_height="9dp"
+                        android:background="@drawable/bg_green_dot" />
 
                     <TextView
-                        android:id="@+id/tvWelcomeUser"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Welcome, Resident"
-                        android:textColor="#1113A2"
-                        android:textSize="17sp"
+                        android:layout_marginStart="8dp"
+                        android:fontFamily="@font/karla_regular"
+                        android:text="GPS Broadcast Active (5s)"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvSessionRole"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="West Bank Road • Active Session"
-                        android:textColor="#44526A"
-                        android:textSize="12sp" />
                 </LinearLayout>
 
-                <Button
-                    android:id="@+id/btnLogout"
-                    android:layout_width="wrap_content"
-                    android:layout_height="38dp"
-                    android:background="@drawable/bg_button_secondary"
-                    android:paddingHorizontal="14dp"
-                    android:text="LOG OUT"
-                    android:textColor="#FF0000"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                <!-- Bottom Floating Sheet Container -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="20dp"
+                    android:paddingBottom="16dp">
 
-            <!-- Corridor Map Preview Banner -->
-            <ImageView
-                android:id="@+id/ivMapPreview"
+                    <!-- Collapsed Handle Pill -->
+                    <LinearLayout
+                        android:id="@+id/pillMapCollapsed"
+                        android:layout_width="96dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_collapsed_pill"
+                        android:elevation="4dp"
+                        android:gravity="center"
+                        android:visibility="gone">
+
+                        <View
+                            android:layout_width="58dp"
+                            android:layout_height="8dp"
+                            android:background="@drawable/bg_grab_handle" />
+                    </LinearLayout>
+
+                    <!-- Resident / Guest Truck Details Pop-up -->
+                    <LinearLayout
+                        android:id="@+id/cardResidentSheet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_figma_popup_card"
+                        android:elevation="6dp"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="12dp"
+                        android:visibility="visible">
+
+                        <View
+                            android:id="@+id/btnResidentSheetCollapse"
+                            android:layout_width="64dp"
+                            android:layout_height="8dp"
+                            android:background="@drawable/bg_grab_handle" />
+
+                        <TextView
+                            android:id="@+id/tvResidentTruckLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/montserrat_regular"
+                            android:text="Truck 17"
+                            android:textColor="#1113A2"
+                            android:textSize="30sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/montserrat_regular"
+                            android:text="Estimated Time of Arrival:"
+                            android:textColor="#44526A"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvResidentEtaValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="@font/montserrat_regular"
+                            android:text="10 Minutes"
+                            android:textColor="#111827"
+                            android:textSize="23sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvResidentDistance"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="1km away"
+                                android:textColor="#111827"
+                                android:textSize="14sp" />
+
+                            <View
+                                android:layout_width="1.5dp"
+                                android:layout_height="18dp"
+                                android:layout_marginHorizontal="10dp"
+                                android:background="#BCBCBC" />
+
+                            <TextView
+                                android:id="@+id/tvResidentSpotPrefix"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="Currently at "
+                                android:textColor="#111827"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/tvResidentSpotName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="Pickup Point C"
+                                android:textColor="#FF8800"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <FrameLayout
+                            android:id="@+id/flResidentProgressBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="38dp"
+                            android:layout_marginTop="14dp"
+                            android:layout_marginBottom="6dp"
+                            android:background="@drawable/bg_progress_box">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:id="@+id/viewResidentFillBar"
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="50"
+                                    android:background="#1113A2" />
+
+                                <View
+                                    android:id="@+id/viewResidentFillSpace"
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="50" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tvResidentFillLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="Truck Is 50% Full"
+                                android:textColor="#FFFFFF"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <!-- Driver Route Sheet -->
+                    <LinearLayout
+                        android:id="@+id/cardDriverSheet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_figma_popup_card"
+                        android:elevation="6dp"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="20dp"
+                        android:paddingVertical="14dp"
+                        android:visibility="gone">
+
+                        <View
+                            android:id="@+id/btnDriverSheetCollapse"
+                            android:layout_width="64dp"
+                            android:layout_height="8dp"
+                            android:layout_gravity="center_horizontal"
+                            android:background="@drawable/bg_grab_handle" />
+
+                        <!-- Pre-start state -->
+                        <LinearLayout
+                            android:id="@+id/layoutDriverPreStart"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="visible">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="@font/montserrat_regular"
+                                android:text="Route A"
+                                android:textColor="#1113A2"
+                                android:textSize="30sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvDriverPreStartAddress"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="West Bank Road San Andres Cainta, Rizal"
+                                android:textColor="#111827"
+                                android:textSize="21sp"
+                                android:textStyle="bold" />
+
+                            <LinearLayout
+                                android:id="@+id/btnStartRoute"
+                                android:layout_width="match_parent"
+                                android:layout_height="44dp"
+                                android:layout_marginTop="16dp"
+                                android:layout_marginBottom="4dp"
+                                android:background="@drawable/bg_primary_btn"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="16dp">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/karla_regular"
+                                    android:text="Start Route"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <ImageView
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:contentDescription="Start Route"
+                                    android:src="@drawable/ic_play_arrow"
+                                    android:tint="#FFFFFF" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Active route state -->
+                        <LinearLayout
+                            android:id="@+id/layoutDriverActiveRoute"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/montserrat_regular"
+                                    android:text="Current Pick-Up Spot - "
+                                    android:textColor="#44526A"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvDriverCurrentSpotCode"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/montserrat_regular"
+                                    android:text="C"
+                                    android:textColor="#FF8800"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tvDriverCurrentStopName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="Cup Street West Bank Rd."
+                                android:textColor="#111827"
+                                android:textSize="22sp"
+                                android:textStyle="bold" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:layout_marginVertical="8dp"
+                                android:background="#BCBCBC" />
+
+                            <TextView
+                                android:id="@+id/tvDriverNextStop"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="Next: Spot D | Creamer St. West Bank Rd."
+                                android:textColor="#111827"
+                                android:textSize="14sp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/tvDriverStopsCount"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/montserrat_regular"
+                                    android:text="2 of 5 stops collected"
+                                    android:textColor="#1113A2"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvDriverStopsPercent"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/montserrat_regular"
+                                    android:text="40%"
+                                    android:textColor="#1113A2"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="8dp"
+                                android:layout_marginTop="4dp"
+                                android:background="#D9D9D9"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:id="@+id/viewDriverRouteFill"
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="40"
+                                    android:background="#1113A2" />
+
+                                <View
+                                    android:id="@+id/viewDriverRouteSpace"
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="60" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="14dp"
+                                android:orientation="horizontal">
+
+                                <Button
+                                    android:id="@+id/btnMarkCollected"
+                                    android:layout_width="0dp"
+                                    android:layout_height="44dp"
+                                    android:layout_weight="1.15"
+                                    android:background="@drawable/bg_primary_btn"
+                                    android:fontFamily="@font/karla_regular"
+                                    android:stateListAnimator="@null"
+                                    android:text="Mark As Collected"
+                                    android:textAllCaps="false"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+
+                                <Button
+                                    android:id="@+id/btnReportIssue"
+                                    android:layout_width="0dp"
+                                    android:layout_height="44dp"
+                                    android:layout_marginStart="10dp"
+                                    android:layout_weight="1"
+                                    android:background="@drawable/bg_outlined_action_btn"
+                                    android:fontFamily="@font/karla_regular"
+                                    android:stateListAnimator="@null"
+                                    android:text="Report Issue"
+                                    android:textAllCaps="false"
+                                    android:textColor="#1113A2"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tvDriverFooterNote"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:fontFamily="@font/karla_regular"
+                                android:gravity="center"
+                                android:text="Confirm only after pickup is complete"
+                                android:textColor="#6B7280"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- =================== TAB 2: SCHEDULE SCREEN ==================== -->
+            <ScrollView
+                android:id="@+id/tabSchedule"
                 android:layout_width="match_parent"
-                android:layout_height="155dp"
-                android:layout_marginTop="12dp"
-                android:contentDescription="West Bank Road Map"
-                android:scaleType="centerCrop"
-                android:src="@drawable/map_bg" />
+                android:layout_height="match_parent"
+                android:background="#FFFFFF"
+                android:fillViewport="true"
+                android:visibility="gone">
 
-            <!-- Truck Details Pop-up Card (Styled after Figma 1:41) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="24dp"
+                    android:paddingBottom="24dp">
+
+                    <TextView
+                        android:id="@+id/tvScheduleTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="@font/montserrat_regular"
+                        android:text="Schedule"
+                        android:textColor="#111827"
+                        android:textSize="30sp"
+                        android:textStyle="bold" />
+
+                    <!-- 7-Day Grid (4 top + 3 bottom matching GttmsDayGrid) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:gravity="center_horizontal"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/daySquare0"
+                            android:layout_width="62dp"
+                            android:layout_height="62dp"
+                            android:background="@drawable/bg_card_blue_solid"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/daySquareNum0"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="1"
+                                android:textColor="#FFFFFF"
+                                android:textSize="21sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/daySquareShort0"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="SUN"
+                                android:textColor="#FFFFFF"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/daySquare1"
+                            android:layout_width="62dp"
+                            android:layout_height="62dp"
+                            android:layout_marginStart="18dp"
+                            android:background="@drawable/bg_card_blue_outline"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/daySquareNum1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="2"
+                                android:textColor="#1113A2"
+                                android:textSize="21sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/daySquareShort1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="MON"
+                                android:textColor="#1113A2"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/daySquare2"
+                            android:layout_width="62dp"
+                            android:layout_height="62dp"
+                            android:layout_marginStart="18dp"
+                            android:background="@drawable/bg_card_blue_outline"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/daySquareNum2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="3"
+                                android:textColor="#1113A2"
+                                android:textSize="21sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/daySquareShort2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="TUE"
+                                android:textColor="#1113A2"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/daySquare3"
+                            android:layout_width="62dp"
+                            android:layout_height="62dp"
+                            android:layout_marginStart="18dp"
+                            android:background="@drawable/bg_card_blue_outline"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/daySquareNum3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="4"
+                                android:textColor="#1113A2"
+                                android:textSize="21sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/daySquareShort3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="WED"
+                                android:textColor="#1113A2"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center_horizontal"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/daySquare4"
+                            android:layout_width="62dp"
+                            android:layout_height="62dp"
+                            android:background="@drawable/bg_card_blue_outline"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/daySquareNum4"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="5"
+                                android:textColor="#1113A2"
+                                android:textSize="21sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/daySquareShort4"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="THU"
+                                android:textColor="#1113A2"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/daySquare5"
+                            android:layout_width="62dp"
+                            android:layout_height="62dp"
+                            android:layout_marginStart="22dp"
+                            android:background="@drawable/bg_card_blue_outline"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/daySquareNum5"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="6"
+                                android:textColor="#1113A2"
+                                android:textSize="21sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/daySquareShort5"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="FRI"
+                                android:textColor="#1113A2"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/daySquare6"
+                            android:layout_width="62dp"
+                            android:layout_height="62dp"
+                            android:layout_marginStart="22dp"
+                            android:background="@drawable/bg_card_blue_outline"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/daySquareNum6"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="7"
+                                android:textColor="#1113A2"
+                                android:textSize="21sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/daySquareShort6"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="SAT"
+                                android:textColor="#1113A2"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginTop="22dp"
+                        android:fontFamily="@font/karla_regular"
+                        android:text="CURRENT"
+                        android:textColor="#44526A"
+                        android:textSize="15sp" />
+
+                    <!-- Current Schedule Card -->
+                    <LinearLayout
+                        android:id="@+id/cardScheduleCurrent"
+                        android:layout_width="match_parent"
+                        android:layout_height="66dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_card_blue_solid"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="14dp">
+
+                        <LinearLayout
+                            android:layout_width="44dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvSchedCurNum"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="1"
+                                android:textColor="#FFFFFF"
+                                android:textSize="21sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvSchedCurShort"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="SUN"
+                                android:textColor="#FFFFFF"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvSchedCurTitle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="GENERAL WASTE"
+                                android:textColor="#FFFFFF"
+                                android:textSize="20sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvSchedCurTime"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="8:00PM - -:--"
+                                android:textColor="#FFFFFF"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvSchedCurAction"
+                            android:layout_width="56dp"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/karla_regular"
+                            android:gravity="center"
+                            android:text="TRUCK\n3"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginTop="16dp"
+                        android:fontFamily="@font/karla_regular"
+                        android:text="COMING UP"
+                        android:textColor="#44526A"
+                        android:textSize="15sp" />
+
+                    <!-- Coming Up Cards (6 slots dynamically updated in Kotlin) -->
+                    <LinearLayout
+                        android:id="@+id/layoutUpcomingList"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- =================== TAB 3: SETTINGS SCREEN ==================== -->
+            <ScrollView
+                android:id="@+id/tabSettings"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#FFFFFF"
+                android:fillViewport="true"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
+                    android:paddingTop="24dp"
+                    android:paddingBottom="28dp">
+
+                    <TextView
+                        android:id="@+id/tvSettingsTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="@font/montserrat_regular"
+                        android:text="Settings"
+                        android:textColor="#111827"
+                        android:textSize="30sp"
+                        android:textStyle="bold" />
+
+                    <!-- Profile Card -->
+                    <LinearLayout
+                        android:id="@+id/cardSettingsProfile"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="10dp"
+                        android:layout_marginTop="18dp"
+                        android:background="@drawable/bg_card_profile"
+                        android:elevation="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="18dp"
+                        android:paddingVertical="20dp">
+
+                        <TextView
+                            android:id="@+id/tvSettingsAvatar"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:background="@drawable/bg_avatar_badge"
+                            android:fontFamily="@font/montserrat_regular"
+                            android:gravity="center"
+                            android:text=":3"
+                            android:textColor="#FFFFFF"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvSettingsDisplayName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/montserrat_regular"
+                                android:text="Guest67"
+                                android:textColor="#111827"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvSettingsSubtitle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/karla_regular"
+                                android:text="Login to edit profile"
+                                android:textColor="#737B8C"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <Button
+                            android:id="@+id/btnSettingsEdit"
+                            android:layout_width="75dp"
+                            android:layout_height="35dp"
+                            android:background="@drawable/bg_edit_btn_disabled"
+                            android:fontFamily="@font/montserrat_regular"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:stateListAnimator="@null"
+                            android:text="Edit"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- DRIVER SETTINGS SECTION -->
+                    <LinearLayout
+                        android:id="@+id/panelDriverSettings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:fontFamily="@font/karla_regular"
+                            android:text="LOCATION SHARING"
+                            android:textColor="#44526A"
+                            android:textSize="15sp" />
+
+                        <LinearLayout
+                            android:id="@+id/cardDriverLoc"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_card_blue_outline"
+                            android:elevation="4dp"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="62dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="16dp">
+
+                                <TextView
+                                    android:id="@+id/tvLblShareLoc"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/karla_regular"
+                                    android:text="Share Location During Collection"
+                                    android:textColor="#111827"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold" />
+
+                                <FrameLayout
+                                    android:id="@+id/toggleShareLoc"
+                                    android:layout_width="75dp"
+                                    android:layout_height="35dp"
+                                    android:background="@drawable/bg_toggle_on"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:paddingHorizontal="5dp"
+                                    android:paddingVertical="3dp">
+
+                                    <View
+                                        android:id="@+id/thumbShareLoc"
+                                        android:layout_width="31dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="end"
+                                        android:background="@drawable/bg_toggle_thumb" />
+                                </FrameLayout>
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="#661113A2" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="62dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="16dp">
+
+                                <TextView
+                                    android:id="@+id/tvLblKeepScreen"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/karla_regular"
+                                    android:text="Keep Screen on During Collection"
+                                    android:textColor="#111827"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold" />
+
+                                <FrameLayout
+                                    android:id="@+id/toggleKeepScreen"
+                                    android:layout_width="75dp"
+                                    android:layout_height="35dp"
+                                    android:background="@drawable/bg_toggle_on"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:paddingHorizontal="5dp"
+                                    android:paddingVertical="3dp">
+
+                                    <View
+                                        android:id="@+id/thumbKeepScreen"
+                                        android:layout_width="31dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="end"
+                                        android:background="@drawable/bg_toggle_thumb" />
+                                </FrameLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_marginTop="18dp"
+                            android:fontFamily="@font/karla_regular"
+                            android:text="NAVIGATION AND ALERTS"
+                            android:textColor="#44526A"
+                            android:textSize="15sp" />
+
+                        <LinearLayout
+                            android:id="@+id/cardDriverNav"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_card_blue_outline"
+                            android:elevation="4dp"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="62dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="16dp">
+
+                                <TextView
+                                    android:id="@+id/tvLblTts"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/karla_regular"
+                                    android:text="TTS Prompt on Next Stop"
+                                    android:textColor="#111827"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold" />
+
+                                <FrameLayout
+                                    android:id="@+id/toggleTts"
+                                    android:layout_width="75dp"
+                                    android:layout_height="35dp"
+                                    android:background="@drawable/bg_toggle_off"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:paddingHorizontal="5dp"
+                                    android:paddingVertical="3dp">
+
+                                    <View
+                                        android:id="@+id/thumbTts"
+                                        android:layout_width="31dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="start"
+                                        android:background="@drawable/bg_toggle_thumb" />
+                                </FrameLayout>
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="#661113A2" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="62dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="16dp">
+
+                                <TextView
+                                    android:id="@+id/tvLblScheduleChanges"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/karla_regular"
+                                    android:text="Schedule Changes"
+                                    android:textColor="#111827"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold" />
+
+                                <FrameLayout
+                                    android:id="@+id/toggleScheduleAlert"
+                                    android:layout_width="75dp"
+                                    android:layout_height="35dp"
+                                    android:background="@drawable/bg_toggle_on"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:paddingHorizontal="5dp"
+                                    android:paddingVertical="3dp">
+
+                                    <View
+                                        android:id="@+id/thumbScheduleAlert"
+                                        android:layout_width="31dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_gravity="end"
+                                        android:background="@drawable/bg_toggle_thumb" />
+                                </FrameLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- RESIDENT / GUEST NOTIFICATIONS SECTION -->
+                    <LinearLayout
+                        android:id="@+id/panelResidentNotifications"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:orientation="vertical"
+                        android:visibility="visible">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:fontFamily="@font/karla_regular"
+                            android:text="NOTIFICATIONS"
+                            android:textColor="#44526A"
+                            android:textSize="15sp" />
+
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp">
+
+                            <LinearLayout
+                                android:id="@+id/cardResidentNotif"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_card_blue_outline"
+                                android:elevation="4dp"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="62dp"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal"
+                                    android:paddingHorizontal="16dp">
+
+                                    <TextView
+                                        android:id="@+id/tvLblSmsNotif"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:fontFamily="@font/karla_regular"
+                                        android:text="SMS Notifications"
+                                        android:textColor="#111827"
+                                        android:textSize="15sp"
+                                        android:textStyle="bold" />
+
+                                    <FrameLayout
+                                        android:id="@+id/toggleSms"
+                                        android:layout_width="75dp"
+                                        android:layout_height="35dp"
+                                        android:background="@drawable/bg_toggle_off"
+                                        android:clickable="true"
+                                        android:focusable="true"
+                                        android:paddingHorizontal="5dp"
+                                        android:paddingVertical="3dp">
+
+                                        <View
+                                            android:id="@+id/thumbSms"
+                                            android:layout_width="31dp"
+                                            android:layout_height="match_parent"
+                                            android:layout_gravity="start"
+                                            android:background="@drawable/bg_toggle_thumb" />
+                                    </FrameLayout>
+                                </LinearLayout>
+
+                                <View
+                                    android:layout_width="match_parent"
+                                    android:layout_height="1dp"
+                                    android:background="#661113A2" />
+
+                                <LinearLayout
+                                    android:id="@+id/rowAlertLead"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="62dp"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal"
+                                    android:paddingHorizontal="16dp">
+
+                                    <TextView
+                                        android:id="@+id/tvLblWhenToAlert"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:fontFamily="@font/karla_regular"
+                                        android:text="When to Alert?"
+                                        android:textColor="#111827"
+                                        android:textSize="15sp"
+                                        android:textStyle="bold" />
+
+                                    <TextView
+                                        android:id="@+id/tvAlertLeadValue"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/karla_regular"
+                                        android:text="1 Pick-up Point Early"
+                                        android:textColor="#737B8C"
+                                        android:textSize="14sp" />
+
+                                    <ImageView
+                                        android:layout_width="14dp"
+                                        android:layout_height="14dp"
+                                        android:layout_marginStart="6dp"
+                                        android:contentDescription="Select Alert Lead Time"
+                                        android:rotation="180"
+                                        android:src="@drawable/ic_dropdown"
+                                        android:tint="#D9D9D9" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- Guest Overlay matching Figma ("Login to Access / Sign-Up") -->
+                            <LinearLayout
+                                android:id="@+id/overlayGuestNotif"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_guest_overlay"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:visibility="gone">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/karla_regular"
+                                    android:text="Login to Access"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/karla_regular"
+                                        android:text="Don’t Have an Account?"
+                                        android:textColor="#FFFFFF"
+                                        android:textSize="15sp"
+                                        android:textStyle="bold" />
+
+                                    <Button
+                                        android:id="@+id/btnGuestOverlaySignUp"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="30dp"
+                                        android:layout_marginStart="8dp"
+                                        android:background="@drawable/bg_primary_btn"
+                                        android:fontFamily="@font/montserrat_regular"
+                                        android:minWidth="0dp"
+                                        android:minHeight="0dp"
+                                        android:paddingHorizontal="10dp"
+                                        android:stateListAnimator="@null"
+                                        android:text="Sign-Up"
+                                        android:textAllCaps="false"
+                                        android:textColor="#FFFFFF"
+                                        android:textSize="12sp"
+                                        android:textStyle="bold" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <!-- PREFERENCES SECTION (Dark Mode) -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginTop="18dp"
+                        android:fontFamily="@font/karla_regular"
+                        android:text="PREFERENCES"
+                        android:textColor="#44526A"
+                        android:textSize="15sp" />
+
+                    <LinearLayout
+                        android:id="@+id/cardPreferences"
+                        android:layout_width="match_parent"
+                        android:layout_height="62dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_card_blue_outline"
+                        android:elevation="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp">
+
+                        <TextView
+                            android:id="@+id/tvLblDarkMode"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/karla_regular"
+                            android:text="Dark Mode"
+                            android:textColor="#111827"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <FrameLayout
+                            android:id="@+id/toggleDarkMode"
+                            android:layout_width="75dp"
+                            android:layout_height="35dp"
+                            android:background="@drawable/bg_toggle_off"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingHorizontal="5dp"
+                            android:paddingVertical="3dp">
+
+                            <View
+                                android:id="@+id/thumbDarkMode"
+                                android:layout_width="31dp"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="start"
+                                android:background="@drawable/bg_toggle_thumb" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <!-- LOG OUT CARD -->
+                    <LinearLayout
+                        android:id="@+id/btnLogoutCard"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="24dp"
+                        android:background="@drawable/bg_card_blue_outline"
+                        android:clickable="true"
+                        android:elevation="4dp"
+                        android:focusable="true"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="18dp">
+
+                        <TextView
+                            android:id="@+id/tvLogoutLabel"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/karla_regular"
+                            android:text="Log Out"
+                            android:textColor="#FF0000"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <ImageView
+                            android:id="@+id/ivLogoutIcon"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:contentDescription="Log Out"
+                            android:src="@drawable/ic_logout"
+                            android:tint="#FF0000" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+        </FrameLayout>
+
+        <!-- =================== BOTTOM NAVIGATION BAR ==================== -->
+        <LinearLayout
+            android:id="@+id/layoutBottomNav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:orientation="vertical">
+
+            <!-- Active tab indicator bar -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_figma_popup_card"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:layout_height="3dp"
+                android:background="#33BCBCBC"
+                android:orientation="horizontal">
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                <View
+                    android:id="@+id/indMap"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="#1113A2" />
+
+                <View
+                    android:id="@+id/indSchedule"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent" />
+
+                <View
+                    android:id="@+id/indSettings"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="78dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/navMap"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center"
-                    android:text="Truck 17 — Live ETA &amp; Set-Out Check"
-                    android:textColor="#1113A2"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvEtaHeadline"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    <ImageView
+                        android:id="@+id/ivNavMap"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:contentDescription="Map"
+                        android:src="@drawable/ic_nav_map"
+                        android:tint="#111827" />
+
+                    <TextView
+                        android:id="@+id/tvNavMap"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/karla_regular"
+                        android:text="Map"
+                        android:textColor="#111827"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/navSchedule"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:alpha="0.35"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center"
-                    android:text="Estimated Time of Arrival: -- Minutes"
-                    android:textColor="#000000"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:orientation="vertical">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="Pick-Up Spot Code (A - E)"
-                    android:textColor="#222222"
-                    android:textSize="13sp" />
+                    <ImageView
+                        android:id="@+id/ivNavSchedule"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:contentDescription="Schedule"
+                        android:src="@drawable/ic_nav_schedule"
+                        android:tint="#111827" />
 
-                <EditText
-                    android:id="@+id/etSpotCode"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_input"
-                    android:hint="e.g., C (Cup Street)"
-                    android:inputType="text"
-                    android:paddingHorizontal="12dp"
-                    android:textColor="#000000"
-                    android:textSize="14sp" />
+                    <TextView
+                        android:id="@+id/tvNavSchedule"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/karla_regular"
+                        android:text="Schedule"
+                        android:textColor="#111827"
+                        android:textSize="13sp" />
+                </LinearLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="Truck Distance from Spot (km)"
-                    android:textColor="#222222"
-                    android:textSize="13sp" />
+                <LinearLayout
+                    android:id="@+id/navSettings"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:alpha="0.35"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
 
-                <EditText
-                    android:id="@+id/etDistanceKm"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_input"
-                    android:hint="e.g., 1.8"
-                    android:inputType="numberDecimal"
-                    android:paddingHorizontal="12dp"
-                    android:textColor="#000000"
-                    android:textSize="14sp" />
+                    <ImageView
+                        android:id="@+id/ivNavSettings"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:contentDescription="Settings"
+                        android:src="@drawable/ic_nav_settings"
+                        android:tint="#111827" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:text="Truck Fill Level Percentage (0 - 100)"
-                    android:textColor="#222222"
-                    android:textSize="13sp" />
-
-                <EditText
-                    android:id="@+id/etFillPercent"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="4dp"
-                    android:background="@drawable/bg_input"
-                    android:hint="e.g., 50"
-                    android:inputType="number"
-                    android:paddingHorizontal="12dp"
-                    android:textColor="#000000"
-                    android:textSize="14sp" />
-
-                <Button
-                    android:id="@+id/btnCheckTruckEta"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="14dp"
-                    android:background="@drawable/bg_button_primary"
-                    android:text="UPDATE TRUCK ETA &amp; STATUS"
-                    android:textColor="#FFFFFF"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvTrackerOutput"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_output"
-                    android:padding="12dp"
-                    android:text="Spot location, ETA status, and Truck fill summary will appear here."
-                    android:textColor="#222222"
-                    android:textSize="13sp" />
+                    <TextView
+                        android:id="@+id/tvNavSettings"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/karla_regular"
+                        android:text="Settings"
+                        android:textColor="#111827"
+                        android:textSize="13sp" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
-    </ScrollView>
-
+    </LinearLayout>
 </LinearLayout>

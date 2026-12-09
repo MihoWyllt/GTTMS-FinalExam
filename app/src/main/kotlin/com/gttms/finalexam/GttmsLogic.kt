@@ -1,187 +1,223 @@
 package com.gttms.finalexam
 
-import kotlin.math.roundToInt
+enum class UserRole(val label: String) {
+    RESIDENT("Resident"),
+    DRIVER("Driver"),
+    GUEST("Guest"),
+}
 
-data class RegisteredResident(
+enum class MainTab {
+    MAP,
+    SCHEDULE,
+    SETTINGS,
+}
+
+data class RegisteredAccount(
     val username: String,
     val password: String,
-    val phoneNumber: String,
+    val phone: String,
+    val role: UserRole,
 )
 
 data class AuthResult(
     val success: Boolean,
+    val displayName: String,
+    val subtitle: String,
+    val avatarTag: String,
+    val role: UserRole,
     val message: String,
-    val displayName: String = "",
-    val roleLabel: String = "",
 )
 
-data class TrackerResult(
-    val success: Boolean,
-    val etaHeadline: String,
-    val detailsOutput: String,
+data class ScheduleDay(
+    val dayNumber: Int,
+    val shortDay: String,
+    val wasteOrRouteTitle: String,
+    val driverRouteTitle: String,
+    val timeWindow: String,
+    val truckLabel: String,
 )
 
-/**
- * Pure Kotlin Input-Process-Output (IPO) logic for the 3 Final Exam features:
- * 1. Resident Registration (Sign-Up)
- * 2. User Login & Role Verification
- * 3. Truck Arrival ETA & Set-Out Monitor
- */
+data class PickupStop(
+    val code: String,
+    val name: String,
+    val distanceKmLabel: String,
+    val etaMinutes: Int,
+)
+
+data class DriverRouteSnapshot(
+    val currentStopIndex: Int,
+    val currentStop: PickupStop,
+    val nextStop: PickupStop?,
+    val percentComplete: Int,
+    val stopsSummary: String,
+    val completedCycle: Boolean,
+)
+
 object GttmsLogic {
 
-    private val spotLocations = mapOf(
-        "A" to "Pickup Point A — Floodway Bridge Entry, West Bank Rd.",
-        "B" to "Pickup Point B — San Andres Gate 2, West Bank Rd.",
-        "C" to "Pickup Point C — Cup Street, West Bank Rd.",
-        "D" to "Pickup Point D — Creamer St., West Bank Rd.",
-        "E" to "Pickup Point E — Sitio Victoria Turnaround, Cainta",
+    val weekSchedule = listOf(
+        ScheduleDay(1, "SUN", "GENERAL WASTE", "Route A", "8:00PM - -:--", "TRUCK\n3"),
+        ScheduleDay(2, "MON", "NABUBULOK", "Route A", "8:00PM - -:--", "TRUCK\n3"),
+        ScheduleDay(3, "TUE", "NABUBULOK", "Route A", "8:00PM - -:--", "TRUCK\n3"),
+        ScheduleDay(4, "WED", "DI-NABUBULOK", "Route A", "8:00PM - -:--", "TRUCK\n3"),
+        ScheduleDay(5, "THU", "GENERAL WASTE", "Route A", "8:00PM - -:--", "TRUCK\n3"),
+        ScheduleDay(6, "FRI", "NABUBULOK", "Route A", "8:00PM - -:--", "TRUCK\n3"),
+        ScheduleDay(7, "SAT", "GENERAL WASTE", "Route A", "8:00PM - -:--", "TRUCK\n3"),
     )
 
-    // Feature 1: Resident Registration (IPO)
-    fun registerResident(
+    val routeAStops = listOf(
+        PickupStop("A", "Floodway Bridge Entry, West Bank Rd.", "2.2km away", 18),
+        PickupStop("B", "San Andres Gate 2, West Bank Rd.", "1.6km away", 14),
+        PickupStop("C", "Cup Street West Bank Rd.", "1km away", 10),
+        PickupStop("D", "Creamer St. West Bank Rd.", "0.5km away", 5),
+        PickupStop("E", "Sitio Victoria Turnaround, Cainta", "0.2km away", 2),
+    )
+
+    val alertLeadOptions = listOf(
+        "1 Pick-up Point Early",
+        "2 Pick-up Points Early",
+        "10 Minutes Before Arrival",
+    )
+
+    /** Feature 1: Registers a Resident or Driver account after validating inputs and 4-digit OTP. */
+    fun registerAccount(
         usernameInput: String,
         passwordInput: String,
         confirmPasswordInput: String,
         phoneInput: String,
         otpInput: String,
-    ): Pair<RegisteredResident?, String> {
+        role: UserRole,
+        existingAccounts: List<RegisteredAccount> = emptyList(),
+    ): Pair<RegisteredAccount?, String> {
         val username = usernameInput.trim()
-        val password = passwordInput.trim()
-        val confirm = confirmPasswordInput.trim()
-        val phone = phoneInput.trim()
+        val phone = phoneInput.trim().filter(Char::isDigit)
         val otp = otpInput.trim()
 
-        if (username.isEmpty() || password.isEmpty() || confirm.isEmpty() || phone.isEmpty() || otp.isEmpty()) {
-            return null to "Please complete all registration fields and your 4-Pin OTP."
+        return when {
+            role == UserRole.GUEST ->
+                null to "Guest accounts do not require registration."
+            username.length < 3 ->
+                null to "Username must be at least 3 characters."
+            existingAccounts.any { it.username.equals(username, ignoreCase = true) } ->
+                null to "Username '$username' is already registered."
+            passwordInput.length < 6 ->
+                null to "Password must be at least 6 characters."
+            passwordInput != confirmPasswordInput ->
+                null to "Passwords do not match. Re-enter confirmation."
+            phone.length != 10 ->
+                null to "Enter the 10-digit +63 mobile number (e.g., 9171234567)."
+            otp.length != 4 || !otp.all(Char::isDigit) ->
+                null to "Enter a valid 4-digit numeric OTP."
+            else -> {
+                val account = RegisteredAccount(username, passwordInput, "+63$phone", role)
+                account to "${role.label} '$username' registered. Please login to continue."
+            }
         }
-        if (password.length < 6) {
-            return null to "Password must be at least 6 characters long."
-        }
-        if (password != confirm) {
-            return null to "Passwords do not match. Please re-enter Confirm Password."
-        }
-        val digitsOnlyPhone = phone.filter(Char::isDigit)
-        if (digitsOnlyPhone.length < 10) {
-            return null to "Enter a valid +63 mobile number (10 digits, e.g., 9171234567)."
-        }
-        if (otp.length != 4 || !otp.all(Char::isDigit)) {
-            return null to "4-Pin OTP must contain exactly 4 numeric digits."
-        }
-
-        val account = RegisteredResident(
-            username = username,
-            password = password,
-            phoneNumber = "+63$digitsOnlyPhone",
-        )
-        return account to "Registration successful for '$username' (${account.phoneNumber}). You may now log in!"
     }
 
-    // Feature 2: User Login & Role Check (IPO)
+    /** Feature 2: Authenticates Resident or Driver against session accounts or demo credentials. */
     fun authenticateUser(
         usernameInput: String,
         passwordInput: String,
-        roleInput: String,
-        registeredResident: RegisteredResident?,
+        selectedRole: UserRole,
+        registeredAccounts: List<RegisteredAccount> = emptyList(),
     ): AuthResult {
         val username = usernameInput.trim()
-        val password = passwordInput.trim()
-        val roleNormalized = roleInput.trim().lowercase()
-
-        if (username.isEmpty() || password.isEmpty()) {
+        if (username.isEmpty() || passwordInput.isEmpty()) {
             return AuthResult(
                 success = false,
-                message = "Please enter both Username and Password.",
+                displayName = "",
+                subtitle = "",
+                avatarTag = "",
+                role = selectedRole,
+                message = "Please enter both username and password.",
             )
         }
 
-        val resolvedRole = when {
-            roleNormalized.contains("driver") -> "Driver"
-            roleNormalized.isEmpty() || roleNormalized.contains("resident") -> "Resident"
-            else -> return AuthResult(
-                success = false,
-                message = "Invalid Role '$roleInput'. Enter 'Resident' or 'Driver'.",
-            )
+        val matchingRegistered = registeredAccounts.firstOrNull {
+            it.username.equals(username, ignoreCase = true) && it.role == selectedRole
         }
-
-        // Check registered account created in Feature 1 first
-        if (registeredResident != null && username.equals(registeredResident.username, ignoreCase = true)) {
-            return if (password == registeredResident.password) {
-                AuthResult(
-                    success = true,
-                    message = "Login verified for registered resident ${registeredResident.username}.",
-                    displayName = registeredResident.username,
-                    roleLabel = "Verified Resident (${registeredResident.phoneNumber})",
-                )
+        if (matchingRegistered != null) {
+            return if (passwordInput == matchingRegistered.password) {
+                buildAuthenticatedSession(matchingRegistered.username, selectedRole)
             } else {
-                AuthResult(success = false, message = "Incorrect password for '${registeredResident.username}'.")
+                AuthResult(
+                    success = false,
+                    displayName = "",
+                    subtitle = "",
+                    avatarTag = "",
+                    role = selectedRole,
+                    message = "Incorrect password for ${selectedRole.label} '$username'.",
+                )
             }
         }
 
-        // Built-in demo credentials for Resident & Driver flows
+        val expectedDemoUser = if (selectedRole == UserRole.DRIVER) "driver" else "resident"
+        val expectedDemoPass = if (selectedRole == UserRole.DRIVER) "truck17" else "gttms123"
+        if (!username.equals(expectedDemoUser, ignoreCase = true) || passwordInput != expectedDemoPass) {
+            return AuthResult(
+                success = false,
+                displayName = "",
+                subtitle = "",
+                avatarTag = "",
+                role = selectedRole,
+                message = "Invalid ${selectedRole.label} login. Register via Sign-Up or use $expectedDemoUser / $expectedDemoPass.",
+            )
+        }
+
+        val sessionDisplay = if (selectedRole == UserRole.DRIVER) "Dog Driver" else username
+        return buildAuthenticatedSession(sessionDisplay, selectedRole)
+    }
+
+    fun buildGuestSession(): AuthResult = AuthResult(
+        success = true,
+        displayName = "Guest67",
+        subtitle = "Login to edit profile",
+        avatarTag = ":3",
+        role = UserRole.GUEST,
+        message = "Browsing as Guest.",
+    )
+
+    private fun buildAuthenticatedSession(displayName: String, role: UserRole): AuthResult {
+        val subtitle = if (role == UserRole.DRIVER) "Driver 1 | Truck 3" else "Verified Resident"
+        return AuthResult(
+            success = true,
+            displayName = displayName,
+            subtitle = subtitle,
+            avatarTag = avatarForName(displayName),
+            role = role,
+            message = "Logged in as $displayName (${role.label}).",
+        )
+    }
+
+    fun avatarForName(name: String): String {
+        val parts = name.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
         return when {
-            resolvedRole == "Resident" && username.equals("resident", ignoreCase = true) && password == "gttms123" ->
-                AuthResult(true, "Logged in as Demo Resident.", "Maria Santos", "Verified Resident • Route A")
-
-            resolvedRole == "Driver" && username.equals("driver", ignoreCase = true) && password == "truck17" ->
-                AuthResult(true, "Logged in as Truck 17 Driver.", "Dog Driver", "Driver • Truck 17 (Route A)")
-
-            else ->
-                AuthResult(
-                    success = false,
-                    message = "Account not found or wrong password. Try Sign-Up first or use demo credentials.",
-                )
+            parts.isEmpty() -> "GT"
+            parts.size >= 2 -> "${parts[0].first()}${parts[1].first()}".uppercase()
+            else -> parts[0].take(2).uppercase()
         }
     }
 
-    // Feature 3: Truck Arrival ETA & Set-Out Status (IPO)
-    fun evaluateTruckArrival(
-        spotCodeInput: String,
-        distanceKmInput: String,
-        fillPercentInput: String,
-    ): TrackerResult {
-        val spotRaw = spotCodeInput.trim()
-        val distanceKm = distanceKmInput.trim().toDoubleOrNull()
-        val fillPercent = fillPercentInput.trim().toIntOrNull()
-
-        if (spotRaw.isEmpty() || distanceKm == null || fillPercent == null) {
-            return TrackerResult(
-                success = false,
-                etaHeadline = "Estimated Time of Arrival: -- Minutes",
-                detailsOutput = "Enter Pick-Up Spot (A-E), Distance (km), and Truck Fill % (0-100).",
-            )
-        }
-        if (distanceKm < 0.0 || fillPercent !in 0..100) {
-            return TrackerResult(
-                success = false,
-                etaHeadline = "Estimated Time of Arrival: -- Minutes",
-                detailsOutput = "Distance must be >= 0 km and Fill % must be between 0 and 100.",
-            )
-        }
-
-        val spotKey = spotRaw.uppercase().take(1)
-        val spotAddress = spotLocations[spotKey] ?: "Custom West Bank Location: $spotRaw"
-
-        // Corridor average speed ~18 km/h + 2 mins stop dwell buffer
-        val etaMinutes = ((distanceKm / 18.0) * 60.0 + 2.0).roundToInt().coerceAtLeast(1)
-        val remainingCapacity = 100 - fillPercent
-
-        val setOutAdvice = when {
-            fillPercent >= 90 -> "Truck Is Near Full ($fillPercent%) — Next round trip or backup truck may collect."
-            etaMinutes <= 10 -> "IMMEDIATE SET-OUT ALERT — Bring garbage outside now."
-            etaMinutes <= 20 -> "GET READY SOON — Keep garbage indoors until final alert."
-            else -> "STANDBY — Do not leave garbage on West Bank Rd. curb yet."
-        }
-
-        val details = buildString {
-            appendLine("Location: $spotAddress")
-            appendLine("Distance: ${"%.2f".format(distanceKm)} km away | Truck Is $fillPercent% Full ($remainingCapacity% Free)")
-            append("Alert Status: $setOutAdvice")
-        }
-
-        return TrackerResult(
-            success = true,
-            etaHeadline = "Estimated Time of Arrival: $etaMinutes Minutes",
-            detailsOutput = details,
+    /** Feature 3: Computes active route stop progress when a Driver advances collection. */
+    fun routeSnapshotFor(stopIndex: Int, completedCycle: Boolean = false): DriverRouteSnapshot {
+        val safeIdx = stopIndex.coerceIn(0, routeAStops.lastIndex)
+        val current = routeAStops[safeIdx]
+        val next = routeAStops.getOrNull(safeIdx + 1)
+        val percent = ((safeIdx * 100) / routeAStops.size).coerceIn(0, 100)
+        return DriverRouteSnapshot(
+            currentStopIndex = safeIdx,
+            currentStop = current,
+            nextStop = next,
+            percentComplete = percent,
+            stopsSummary = "$safeIdx of ${routeAStops.size} stops collected",
+            completedCycle = completedCycle,
         )
+    }
+
+    fun advanceDriverStop(currentStopIndex: Int): DriverRouteSnapshot {
+        val nextIdx = (currentStopIndex + 1) % routeAStops.size
+        val finished = nextIdx == 0
+        return routeSnapshotFor(if (finished) 2 else nextIdx, completedCycle = finished)
     }
 }
