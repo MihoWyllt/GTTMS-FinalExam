@@ -1,359 +1,475 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F6FB"
-    android:fillViewport="true">
+    android:orientation="vertical">
 
-    <LinearLayout
+    <!-- ========================================================= -->
+    <!-- FEATURE 1 & 2 ENTRY: LOGIN SCREEN (Matches Figma Landing) -->
+    <!-- ========================================================= -->
+    <ScrollView
+        android:id="@+id/sectionLogin"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="18dp">
+        android:layout_height="match_parent"
+        android:background="#1113A2"
+        android:fillViewport="true"
+        android:visibility="visible">
 
-        <!-- App Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:paddingTop="8dp"
-            android:paddingBottom="16dp">
+            android:paddingHorizontal="28dp"
+            android:paddingTop="48dp"
+            android:paddingBottom="32dp">
 
             <ImageView
-                android:id="@+id/ivGttmsLogo"
-                android:layout_width="170dp"
-                android:layout_height="78dp"
-                android:contentDescription="GTTMS Official Logo"
+                android:id="@+id/ivLoginLogo"
+                android:layout_width="280dp"
+                android:layout_height="125dp"
+                android:contentDescription="GTTMS Logo"
                 android:scaleType="fitCenter"
-                android:src="@drawable/gttms_logo_blue" />
+                android:src="@drawable/gttms_logo" />
 
             <TextView
-                android:id="@+id/tvAppTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="GTTMS — West Bank Road"
-                android:textColor="#1113A2"
+                android:layout_marginTop="8dp"
+                android:text="West Bank Road • Barangay San Andres"
+                android:textColor="#DDE2FF"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/etLoginUsername"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="28dp"
+                android:background="@drawable/bg_figma_pill_input"
+                android:hint="Username"
+                android:inputType="text"
+                android:paddingHorizontal="22dp"
+                android:textColor="#000000"
+                android:textColorHint="#88000000"
+                android:textSize="15sp" />
+
+            <EditText
+                android:id="@+id/etLoginPassword"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_figma_pill_input"
+                android:hint="Password"
+                android:inputType="textPassword"
+                android:paddingHorizontal="22dp"
+                android:textColor="#000000"
+                android:textColorHint="#88000000"
+                android:textSize="15sp" />
+
+            <EditText
+                android:id="@+id/etLoginRole"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_figma_pill_input"
+                android:hint="Role (Resident or Driver)"
+                android:inputType="text"
+                android:paddingHorizontal="22dp"
+                android:textColor="#000000"
+                android:textColorHint="#88000000"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/btnLogin"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="22dp"
+                android:background="@drawable/bg_figma_auth_btn"
+                android:text="LOGIN"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvLoginOutput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:text="Enter your credentials or Sign-Up to access GTTMS.\n(Demo: resident / gttms123 or driver / truck17)"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnGoToSignUp"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button_secondary"
+                    android:text="SIGN-UP"
+                    android:textColor="#1113A2"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnContinueGuest"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_figma_auth_btn"
+                    android:text="GUEST MODE"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ========================================================= -->
+    <!-- FEATURE 1: RESIDENT REGISTRATION (Matches Figma Sign-Up)   -->
+    <!-- ========================================================= -->
+    <ScrollView
+        android:id="@+id/sectionSignUp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#1113A2"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="28dp"
+            android:paddingTop="36dp"
+            android:paddingBottom="32dp">
+
+            <ImageView
+                android:id="@+id/ivSignUpLogo"
+                android:layout_width="250dp"
+                android:layout_height="112dp"
+                android:contentDescription="GTTMS Logo"
+                android:scaleType="fitCenter"
+                android:src="@drawable/gttms_logo" />
+
+            <EditText
+                android:id="@+id/etRegUsername"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_figma_pill_input"
+                android:hint="Username"
+                android:inputType="text"
+                android:paddingHorizontal="22dp"
+                android:textColor="#000000"
+                android:textColorHint="#88000000"
+                android:textSize="15sp" />
+
+            <EditText
+                android:id="@+id/etRegPassword"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_figma_pill_input"
+                android:hint="Password (min. 6 characters)"
+                android:inputType="textPassword"
+                android:paddingHorizontal="22dp"
+                android:textColor="#000000"
+                android:textColorHint="#88000000"
+                android:textSize="15sp" />
+
+            <EditText
+                android:id="@+id/etRegConfirmPassword"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_figma_pill_input"
+                android:hint="Confirm Password"
+                android:inputType="textPassword"
+                android:paddingHorizontal="22dp"
+                android:textColor="#000000"
+                android:textColorHint="#88000000"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_figma_pill_input"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="22dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="+63"
+                    android:textColor="#000000"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etRegPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="8dp"
+                    android:background="@android:color/transparent"
+                    android:hint="Phone Number (9XXXXXXXXX)"
+                    android:inputType="phone"
+                    android:textColor="#000000"
+                    android:textColorHint="#88000000"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="4-Pin OTP"
+                android:textColor="#FFFFFF"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvAppSubtitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Garbage Truck Tracking &amp; Management Prototype"
-                android:textColor="#44526A"
-                android:textSize="13sp" />
-        </LinearLayout>
+            <EditText
+                android:id="@+id/etRegOtp"
+                android:layout_width="180dp"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_otp_box"
+                android:gravity="center"
+                android:hint="1 2 3 4"
+                android:inputType="number"
+                android:maxLength="4"
+                android:textColor="#000000"
+                android:textColorHint="#88000000"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
-        <!-- FEATURE 1: Resident Waste Set-Out & Schedule Checker -->
+            <Button
+                android:id="@+id/btnSignUp"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_figma_auth_btn"
+                android:text="SIGN-UP"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvRegOutput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="Complete your details and 4-Pin OTP to register."
+                android:textColor="#FFFFFF"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnBackToLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_button_secondary"
+                android:paddingHorizontal="20dp"
+                android:text="BACK TO LOGIN"
+                android:textColor="#1113A2"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ========================================================= -->
+    <!-- FEATURE 3: TRUCK TRACKER & ETA MONITOR (Figma Map Pop-up)  -->
+    <!-- ========================================================= -->
+    <ScrollView
+        android:id="@+id/sectionTracker"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F4F6FB"
+        android:fillViewport="true"
+        android:visibility="gone">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_card"
             android:orientation="vertical"
             android:padding="16dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="1. Resident Set-Out &amp; Schedule Verification"
-                android:textColor="#1113A2"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Resident / Compound Name"
-                android:textColor="#222222"
-                android:textSize="13sp" />
-
-            <EditText
-                android:id="@+id/etResidentName"
+            <!-- Active Session Top Banner -->
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_input"
-                android:hint="e.g., Maria Santos"
-                android:inputType="textPersonName"
-                android:paddingHorizontal="12dp"
-                android:textColor="#000000"
-                android:textSize="14sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="West Bank Road Pick-Up Spot (A - E)"
-                android:textColor="#222222"
-                android:textSize="13sp" />
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp">
 
-            <EditText
-                android:id="@+id/etPickupSpot"
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvWelcomeUser"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Welcome, Resident"
+                        android:textColor="#1113A2"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvSessionRole"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="West Bank Road • Active Session"
+                        android:textColor="#44526A"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnLogout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_button_secondary"
+                    android:paddingHorizontal="14dp"
+                    android:text="LOG OUT"
+                    android:textColor="#FF0000"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Corridor Map Preview Banner -->
+            <ImageView
+                android:id="@+id/ivMapPreview"
                 android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_input"
-                android:hint="e.g., C (Cup Street)"
-                android:inputType="text"
-                android:paddingHorizontal="12dp"
-                android:textColor="#000000"
-                android:textSize="14sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Waste Category (Nabubulok / Di-Nabubulok / General)"
-                android:textColor="#222222"
-                android:textSize="13sp" />
-
-            <EditText
-                android:id="@+id/etWasteType"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_input"
-                android:hint="e.g., Nabubulok"
-                android:inputType="text"
-                android:paddingHorizontal="12dp"
-                android:textColor="#000000"
-                android:textSize="14sp" />
-
-            <Button
-                android:id="@+id/btnCheckSchedule"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
+                android:layout_height="155dp"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/bg_button_primary"
-                android:text="SHOW SET-OUT SCHEDULE"
-                android:textColor="#FFFFFF"
-                android:textStyle="bold" />
+                android:contentDescription="West Bank Road Map"
+                android:scaleType="centerCrop"
+                android:src="@drawable/map_bg" />
 
-            <TextView
-                android:id="@+id/tvScheduleOutput"
+            <!-- Truck Details Pop-up Card (Styled after Figma 1:41) -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_output"
-                android:padding="12dp"
-                android:text="Set-out schedule summary will appear here."
-                android:textColor="#222222"
-                android:textSize="13sp" />
-        </LinearLayout>
-
-        <!-- FEATURE 2: Truck Arrival ETA & Proximity Alert Calculator -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_card"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="2. Truck Arrival ETA &amp; Proximity Alert"
-                android:textColor="#1113A2"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Remaining Corridor Distance (km)"
-                android:textColor="#222222"
-                android:textSize="13sp" />
-
-            <EditText
-                android:id="@+id/etDistanceKm"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_input"
-                android:hint="e.g., 1.8"
-                android:inputType="numberDecimal"
-                android:paddingHorizontal="12dp"
-                android:textColor="#000000"
-                android:textSize="14sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Average Truck Speed (km/h)"
-                android:textColor="#222222"
-                android:textSize="13sp" />
-
-            <EditText
-                android:id="@+id/etTruckSpeedKmh"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_input"
-                android:hint="e.g., 18"
-                android:inputType="numberDecimal"
-                android:paddingHorizontal="12dp"
-                android:textColor="#000000"
-                android:textSize="14sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Stops Remaining Before Your Spot"
-                android:textColor="#222222"
-                android:textSize="13sp" />
-
-            <EditText
-                android:id="@+id/etRemainingStops"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_input"
-                android:hint="e.g., 2"
-                android:inputType="number"
-                android:paddingHorizontal="12dp"
-                android:textColor="#000000"
-                android:textSize="14sp" />
-
-            <Button
-                android:id="@+id/btnCalculateEta"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/bg_button_primary"
-                android:text="COMPUTE TRUCK ETA"
-                android:textColor="#FFFFFF"
-                android:textStyle="bold" />
+                android:background="@drawable/bg_figma_popup_card"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <TextView
-                android:id="@+id/tvEtaOutput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_output"
-                android:padding="12dp"
-                android:text="Estimated arrival time and alert status will appear here."
-                android:textColor="#222222"
-                android:textSize="13sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Truck 17 — Live ETA &amp; Set-Out Check"
+                    android:textColor="#1113A2"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvEtaHeadline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:text="Estimated Time of Arrival: -- Minutes"
+                    android:textColor="#000000"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Pick-Up Spot Code (A - E)"
+                    android:textColor="#222222"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etSpotCode"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_input"
+                    android:hint="e.g., C (Cup Street)"
+                    android:inputType="text"
+                    android:paddingHorizontal="12dp"
+                    android:textColor="#000000"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Truck Distance from Spot (km)"
+                    android:textColor="#222222"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etDistanceKm"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_input"
+                    android:hint="e.g., 1.8"
+                    android:inputType="numberDecimal"
+                    android:paddingHorizontal="12dp"
+                    android:textColor="#000000"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Truck Fill Level Percentage (0 - 100)"
+                    android:textColor="#222222"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etFillPercent"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_input"
+                    android:hint="e.g., 50"
+                    android:inputType="number"
+                    android:paddingHorizontal="12dp"
+                    android:textColor="#000000"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/btnCheckTruckEta"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:text="UPDATE TRUCK ETA &amp; STATUS"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvTrackerOutput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_output"
+                    android:padding="12dp"
+                    android:text="Spot location, ETA status, and Truck fill summary will appear here."
+                    android:textColor="#222222"
+                    android:textSize="13sp" />
+            </LinearLayout>
         </LinearLayout>
+    </ScrollView>
 
-        <!-- FEATURE 3: Driver Fill Level & Trash Density Estimator -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_card"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="3. Driver Fill Level &amp; Trash Density Forecast"
-                android:textColor="#1113A2"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Truck Fill Level Percentage (0 - 100)"
-                android:textColor="#222222"
-                android:textSize="13sp" />
-
-            <EditText
-                android:id="@+id/etFillPercent"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_input"
-                android:hint="e.g., 50"
-                android:inputType="number"
-                android:paddingHorizontal="12dp"
-                android:textColor="#000000"
-                android:textSize="14sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Collected Pick-Up Spots (0 - 5)"
-                android:textColor="#222222"
-                android:textSize="13sp" />
-
-            <EditText
-                android:id="@+id/etStopsCollected"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_input"
-                android:hint="e.g., 2"
-                android:inputType="number"
-                android:paddingHorizontal="12dp"
-                android:textColor="#000000"
-                android:textSize="14sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Completed Round Trips Today"
-                android:textColor="#222222"
-                android:textSize="13sp" />
-
-            <EditText
-                android:id="@+id/etRoundTrips"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_input"
-                android:hint="e.g., 1"
-                android:inputType="number"
-                android:paddingHorizontal="12dp"
-                android:textColor="#000000"
-                android:textSize="14sp" />
-
-            <Button
-                android:id="@+id/btnCalculateDensity"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_button_primary"
-                android:text="UPDATE LOAD &amp; DENSITY FORECAST"
-                android:textColor="#FFFFFF"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvDensityOutput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/bg_output"
-                android:padding="12dp"
-                android:text="Truck capacity and trash density summary will appear here."
-                android:textColor="#222222"
-                android:textSize="13sp" />
-        </LinearLayout>
-
-        <!-- Clear All Action Button -->
-        <Button
-            android:id="@+id/btnResetAll"
-            android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_button_secondary"
-            android:text="CLEAR ALL FIELDS"
-            android:textColor="#1113A2"
-            android:textStyle="bold" />
-
-    </LinearLayout>
-</ScrollView>
+</LinearLayout>

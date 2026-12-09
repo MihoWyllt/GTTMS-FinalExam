@@ -1,6 +1,6 @@
 # Changelog — GTTMS Final Exam Prototype (`GTTMS-FinalExam`)
 
-Version history for the **Mobile Application Development Final Exam Prototype** built strictly with **XML (`LinearLayout`, `EditText`, `Button`, `TextView`, `ImageView`)** and **Kotlin (`findViewById()`, `setOnClickListener`)** following the **Input–Process–Output (IPO)** model.
+Version history for the **Mobile Application Development Final Exam Prototype** built strictly with **XML (`LinearLayout`, `EditText`, `Button`, `TextView`, `ImageView`)** and **Kotlin (`findViewById()`, `setOnClickListener`)** following the **Input–Process–Output (IPO)** model while matching the visual design of `GTTMS-APP`.
 
 - **Repository:** https://github.com/MihoWyllt/GTTMS-FinalExam
 - **Local Project Path:** `C:\Users\Miho\AndroidStudioProjects\GTTMS-FinalExam`
@@ -8,24 +8,29 @@ Version history for the **Mobile Application Development Final Exam Prototype** 
 
 ---
 
-## [v0.3.0] — 2026-12-09
-### Added
-- Added `CHANGELOG.md` and `FINAL_EXAM_DOCUMENTATION.md` covering all required PDF documentation sections (Cover Page, Application Overview, Implemented Functional Features, IPO Table, Unit Test Cases, and Member Contributions).
+## [v0.4.0] — 2026-12-09
+### Changed
+- Redesigned `activity_main.xml` and `MainActivity.kt` to match the `#1113A2` GTTMS-APP Figma UI using pure single-Activity XML `LinearLayout` sections (`sectionLogin`, `sectionSignUp`, `sectionTracker`), bundled white `gttms_logo.png`, `map_bg.png`, rounded white pill inputs (`bg_figma_pill_input.xml`), and Figma-styled buttons (`bg_figma_auth_btn.xml`).
+- Updated the 3 Final Exam IPO features in `GttmsLogic.kt` and `GttmsLogicTest.kt`:
+  1. **Resident Registration (`Sign-Up`)** with `+63` mobile, password match, and 4-Pin OTP validation
+  2. **Role-Based User Login (`Login`)** supporting registered accounts, demo Resident/Driver accounts, and Guest Mode
+  3. **Truck Arrival ETA & Set-Out Monitor** modeled after the GTTMS `Truck Details Pop-up` card
+- Updated `FINAL_EXAM_DOCUMENTATION.md` with the 5-member 10-minute presentation breakdown matching the research study roles.
 
 ---
 
-## [v0.2.0] — 2026-12-09
+## [v0.3.0] — 2026-12-09 (`111bfdb`)
 ### Added
-- Removed Jetpack Compose dependencies and configured clean `AppCompatActivity` + XML Views (`androidx.appcompat:appcompat:1.7.0`, `androidx.core:core-ktx`).
-- Built `res/layout/activity_main.xml` using `ScrollView` and `LinearLayout` with GTTMS logo (`gttms_logo_blue.png`), 9 `EditText` inputs, 4 `Button`s, and dynamic `TextView` output panels.
-- Implemented all 3 Capstone-aligned IPO features in `GttmsLogic.kt` and wired XML-to-Kotlin events via `findViewById()` and `setOnClickListener` in `MainActivity.kt`:
-  1. **Resident Set-Out & Schedule Verification**
-  2. **Truck Arrival ETA & Proximity Alert**
-  3. **Driver Fill Level & Trash Density Forecast**
-- Added `GttmsLogicTest.kt` (6 unit tests) and verified `assembleDebug` + `testDebugUnitTest` pass cleanly.
+- Added `CHANGELOG.md` and `FINAL_EXAM_DOCUMENTATION.md`.
 
 ---
 
-## [v0.1.0] — 2026-12-09
+## [v0.2.0] — 2026-12-09 (`079c74d`)
 ### Added
-- Initialized separate `GTTMS-FinalExam` Android Studio scaffold and created remote repository `MihoWyllt/GTTMS-FinalExam`.
+- Converted scaffold to pure XML `AppCompatActivity` (`androidx.appcompat:appcompat:1.7.0`), initial 3 IPO features, and 6 JUnit tests (`assembleDebug` + `testDebugUnitTest` verified).
+
+---
+
+## [v0.1.0] — 2026-12-09 (`38983a3`)
+### Added
+- Initialized separate `GTTMS-FinalExam` Android Studio scaffold and created `MihoWyllt/GTTMS-FinalExam`.
