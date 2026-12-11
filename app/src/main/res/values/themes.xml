@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.GTTMSFinalExam" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="colorPrimary">#1113A2</item>
-        <item name="colorPrimaryDark">#0A2F6B</item>
-        <item name="colorAccent">#FF8800</item>
-        <item name="android:statusBarColor">#1113A2</item>
+        <item name="colorPrimary">#000000</item>
+        <item name="colorPrimaryDark">#000000</item>
+        <item name="colorAccent">#111827</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

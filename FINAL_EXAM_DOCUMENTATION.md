@@ -3,93 +3,88 @@
 ## 1. Cover Page
 - **Subject:** Mobile Application Development
 - **Approved Capstone Title:** GTTMS: Real-Time Garbage Truck Tracking and Management System for West Bank Road, Barangay San Andres, Cainta
-- **Group Number:** Group 01 *(Update if different)*
+- **Group Number:** Group 01 *(Update with official group number if needed)*
 - **Section:** `[Insert Section, e.g., DIT 3-X]`
 - **Instructor:** `[Insert Instructor Name]`
-- **Group Members:**
+- **Members:**
   - Balgemino, Raffy L.
   - Bermas, Joshua Aaron D.
   - Masilang, Ian Christopher D.
   - Matias, Eugene Gabriel C.
   - Pegarro, Sapphaira Clhoe M.
-- **Submission Deadline:** On or before December 15, 2026
+- **Submission Date:** On or before December 15, 2026
 - **Demonstration Date:** December 16, 2026
 
 ---
 
 ## 2. Application Overview
-**GTTMS (Real-Time Garbage Truck Tracking and Management System — Mobile Prototype)** brings the full **GTTMS-APP** user experience—including **Login**, **Sign-Up**, **Map**, **Schedule**, and **Settings** across **Resident**, **Driver**, and **Guest** roles—into a standalone Android Studio XML + Kotlin prototype built strictly for the Mobile Application Development Final Exam.
+**GTTMS (Garbage Truck Tracking and Management System Prototype)** is a single-screen Android Studio prototype developed strictly in **XML (`ScrollView`, `LinearLayout`, `EditText`, `Button`, `TextView`, `ImageView`)** and **Kotlin (`MainActivity.kt` using `findViewById()` and `setOnClickListener`)** following the **Input–Process–Output (IPO)** architecture required for the Mobile Application Development Final Exam.
 
-- **Purpose:** Provides residents and compound homeowners along West Bank Road (Barangay San Andres, Cainta, Rizal) with real-time truck ETA visibility and weekly waste collection schedules, while equipping truck drivers with route progression, stop collection logging, and issue reporting controls.
-- **Intended Users:** Residents/homeowners, Barangay San Andres garbage truck drivers, and guest viewers.
-- **Technical Architecture:** Single-Activity XML architecture (`MainActivity.kt` + `activity_main.xml` using `LinearLayout`, `ScrollView`, `FrameLayout`, `EditText`, `Button`, `TextView`, `ImageView`) wired exclusively through `findViewById()` and `setOnClickListener`, backed by pure Kotlin business logic in `GttmsLogic.kt` following the **Input–Process–Output (IPO)** model.
+- **Purpose:** Demonstrates three practical waste-collection workflows along **West Bank Road, Barangay San Andres, Cainta, Rizal**: onboarding residents to pick-up spots, estimating truck arrival time (ETA), and evaluating truck fill load and waste density.
+- **Intended Users:** West Bank Road residents/households, garbage collection truck drivers, and Barangay San Andres sanitation personnel.
 
 ---
 
 ## 3. Implemented Functional Features
 
-1. **Resident & Driver Registration (`Sign-Up` — `GttmsLogic.registerAccount`)**
-   - Replicates the `#1113A2` GTTMS Sign-Up screen with **Resident** and **Driver** role selector chips, white rounded pill inputs (`Username`, `Password`, `Confirm Password`, `+63 Phone Number`), and 4 individual `4-Pin OTP` boxes with automatic cursor advancement. Validates unique usernames, password length (`>= 6`), matching password confirmation, 10-digit `+63` mobile format, and 4-digit numeric OTP, storing newly created accounts in session memory for login.
-2. **Role-Based User Login & Guest Mode (`Login` — `GttmsLogic.authenticateUser`)**
-   - Replicates the `#1113A2` GTTMS Login screen with **Resident / Guest** and **Driver** role pills, password recovery prompt, `LOGIN`, `Sign-Up`, and `Continue as Guest` (restricted to the Resident/Guest tab). Authenticates registered Resident/Driver accounts or built-in demo accounts (`resident / gttms123` and `driver / truck17`) and launches the role-tailored GTTMS workspace.
-3. **Interactive GTTMS Workspace (`Map`, `Schedule`, and `Settings`)**
-   - **Map Tab:** Displays the West Bank Road corridor map (`map_bg.png` + `route_line.png`) with collapsible floating bottom sheets — **Truck Details Pop-up** (`Truck 17`, ETA, distance, Spot A–E, and fill-level progress bar) for **Resident/Guest**, and **Driver Route Sheet** (`Start Route`, `GPS Broadcast Active (5s)` banner, `Mark As Collected`, and `Report Issue` dialog) for **Driver**.
-   - **Schedule Tab:** Interactive 7-day selector (`1 SUN`–`7 SAT`) switching `CURRENT` and `COMING UP` cards (displaying waste classification for Resident/Guest or `Route A` + `View Route` jump-to-map action for Driver).
-   - **Settings Tab:** Editable Profile Card (`Edit` dialog disabled for Guest), Resident `SMS Notifications` & `When to Alert?` selector, Guest `"Login to Access / Sign-Up"` overlay, Driver `LOCATION SHARING` & `NAVIGATION AND ALERTS` switches, `Dark Mode` theme toggle, and `Log Out`.
+1. **Resident Registration (`GttmsLogic.registerResident`)**
+   - Accepts resident name, pick-up spot code (`A`–`E`), and an 11-digit Philippine mobile number (`09...`), validates inputs, maps the spot code to its West Bank Road landmark, and generates a resident arrival-alert profile summary.
+2. **Collection Arrival Estimator / ETA (`GttmsLogic.calculateTruckEta`)**
+   - Accepts the truck's remaining distance (`km`) and traffic/stop delay (`minutes`), validates non-negative numeric input, computes estimated travel time (`18 km/h` corridor speed) plus delay, and outputs a dynamic set-out instruction (*Set out garbage bags now*, *Prepare waste bags*, or *Hold garbage inside property*).
+3. **Truck Load & Waste Density Check (`GttmsLogic.evaluateTruckLoad`)**
+   - Accepts current truck fill percentage (`0`–`100%`) and completed round trips today, calculates remaining free truck capacity (`100 - fillPercent`), classifies waste density (*Low*, *Moderate*, *High*, *Critical / Near Full*), and outputs dispatch advice.
 
 ---
 
 ## 4. Input–Process–Output (IPO) Table
 
-| Feature | Input (`EditText` / Controls) | Process (Kotlin Logic in `GttmsLogic.kt`) | Output (`TextView` / Dynamic UI) |
+| Feature | Input (`EditText` IDs) | Process (Kotlin Logic in `GttmsLogic.kt`) | Output (`TextView` ID) |
 | :--- | :--- | :--- | :--- |
-| **1. Resident & Driver Registration** | `btnRegRoleResident` / `Driver`, `etRegUsername`, `etRegPassword`, `etRegConfirmPassword`, `etRegPhone`, `etRegOtp1`–`4` | Validates role selection, username (`>= 3` chars), uniqueness, password (`>= 6` chars), confirmation equality, 10-digit `+63` phone digits, and 4-digit numeric OTP (`registerAccount`) | `tvRegOutput` / `tvLoginOutput` validation feedback + registers `RegisteredAccount` and pre-fills Login |
-| **2. Role-Based Login & Guest Access** | `btnLoginRoleResident` / `Driver`, `etLoginUsername`, `etLoginPassword`, `btnLogin`, `btnContinueGuest` | Checks non-empty credentials, verifies role + password against `registeredAccounts` or built-in demo accounts, or initializes a `Guest67` session (`authenticateUser`, `buildGuestSession`) | `tvLoginOutput` feedback + transitions to `sectionMain` with role-specific tabs and sheets |
-| **3. Map Route, Schedule & Settings** | `btnStartRoute`, `btnMarkCollected`, `btnReportIssue` dialog `EditText`, `daySquare0`–`6`, `btnSettingsEdit` dialog `EditText`, toggles | Advances Route A stops `A`–`E`, recalculates completion percentage & fill bar (`advanceDriverStop`), re-sorts 7-day `CURRENT` vs `COMING UP` schedule (`weekSchedule`), updates profile avatar (`avatarForName`) & Dark Mode | Dynamic ETA/stop counts, GPS broadcast pill, live schedule cards, Dark Mode styling, issue logs, and `Log Out` |
+| **1. Resident Registration** | `etResidentName`, `etPickupSpot`, `etMobileNumber` | Trims inputs, maps Spot `A`–`E` to West Bank Rd. landmarks, checks 11-digit `09` mobile format (`registerResident`) | `tvResidentOutput` — Verified resident summary, landmark, and alert status |
+| **2. Collection Arrival Estimator (ETA)** | `etDistanceKm`, `etStopDelayMinutes` | Parses decimals/integers, rejects negative or blank inputs, computes `(distanceKm / 18.0) * 60 + delay` (`calculateTruckEta`) | `tvEtaOutput` — Travel time, total ETA minutes, and curbside set-out action |
+| **3. Truck Load & Waste Density** | `etTruckLoadPercent`, `etRoundTrips` | Validates fill `0..100` and trips `>= 0`, calculates `100 - fillPercent` free space and density tier (`evaluateTruckLoad`) | `tvLoadOutput` — Fill %, free space, round trips, density tier, dispatch advice |
 
 ---
 
 ## 5. Application Screenshots
-*(Paste your Android Emulator or physical Android device screenshots inside each placeholder below before exporting to PDF.)*
+*(Run `GTTMS-FinalExam` on your Android Emulator or smartphone and paste screenshots below before exporting to PDF.)*
 
-- **5.1 Initial Interface — Login Screen (Resident / Guest & Driver Role Selector):** `[Insert Screenshot Here]`
-- **5.2 Feature 1 Input & Output — Sign-Up Screen (Registration Validation & 4-Pin OTP):** `[Insert Screenshot Here]`
-- **5.3 Feature 2 & 3 Output (Resident / Guest) — Map (`Truck 17` Details), Schedule & Guest Settings:** `[Insert Screenshot Here]`
-- **5.4 Feature 3 Output (Driver) — Active Route (`Start Route`, `Mark As Collected`, `Schedule/Routes`, Driver Settings):** `[Insert Screenshot Here]`
+- **5.1 Initial Interface (Clean Single Screen):** `[Insert Screenshot Before Input]`
+- **5.2 Feature 1 Input & Output (Resident Registration):** `[Insert Screenshot with Maria Santos / Spot C / 09171234567]`
+- **5.3 Feature 2 & 3 Input & Output (ETA & Truck Load Summary):** `[Insert Screenshot with Distance 0.9 km, Delay 2 mins, Fill 50%, Trips 2]`
+- **5.4 Validation Error Handling Output:** `[Insert Screenshot showing invalid Spot Z or Fill 120%]`
 
 ---
 
 ## 6. Source Code Overview & Testing Results (`GttmsLogicTest.kt`)
 
-- **Key Source Files:** `activity_main.xml` (`sectionLogin`, `sectionSignUp`, `tabMap`, `tabSchedule`, `tabSettings`, bottom nav), `item_schedule_upcoming.xml`, `MainActivity.kt` (`findViewById()` & `setOnClickListener` bindings), and `GttmsLogic.kt` (pure Kotlin validation and route math).
-- **Gradle Verification Command:** `./gradlew assembleDebug testDebugUnitTest` — **BUILD SUCCESSFUL (0 failures, 6/6 JUnit tests passed)**.
+- **Project Files:** `activity_main.xml` (single `ScrollView` + `LinearLayout`), `MainActivity.kt` (`findViewById()` & `setOnClickListener`), `GttmsLogic.kt` (IPO functions), and `GttmsLogicTest.kt` (unit tests).
+- **Gradle Verification:** `.\gradlew.bat assembleDebug testDebugUnitTest` — **BUILD SUCCESSFUL (0 failures, 6/6 unit tests passed)**.
 
 | Test Case | Feature | Sample Input | Expected Output | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| `feature1_registerResident_andDriver_acceptValidInputs` | Registration | Valid Resident (`juan2026`) & Driver (`driver_rey`) + 4-digit OTP | Creates both accounts with matching `UserRole` | Passed |
-| `feature1_registerAccount_rejectsInvalidOtpOrMismatch` | Validation | Mismatched passwords & `"12a"` OTP | Returns `null` + validation error text | Passed |
-| `feature2_login_acceptsRegisteredResidentDriverAndGuest` | Login & Guest | Registered Resident/Driver + `buildGuestSession()` | `Verified Resident`, `Driver 1 \| Truck 3`, `Guest67` | Passed |
-| `feature2_login_rejectsWrongRoleOrPassword` | Login Security | Wrong password or wrong role chip | `success = false` rejection | Passed |
-| `feature3_driverRouteAdvancesAndUpdatesResidentSnapshot` | Map Route IPO | `routeSnapshotFor(2)` -> `advanceDriverStop(2)` | Advances Spot `C` (`40%`) -> Spot `D` (`60%`, `3 of 5 stops collected`) | Passed |
-| `feature3_scheduleAndAvatarHelpersMatchGttmsApp` | Schedule & Profile | `weekSchedule[0]`, `"Dog Driver"`, `"juan2026"` | `7` days, `"GENERAL WASTE"`, `"DD"`, `"JU"` | Passed |
+| `feature1_registerResident_acceptsValidInputAndMapsSpot` | Registration | `"Maria Santos"`, `"c"`, `"09171234567"` | `success = true`, maps to `"Cup Street"` | Passed |
+| `feature1_registerResident_rejectsInvalidSpotOrMobile` | Registration Error | Spot `"Z"`, Phone `"12345"` | `success = false`, clear error message | Passed |
+| `feature2_calculateTruckEta_computesTravelPlusDelayAndAdvice` | ETA Estimator | `"0.9"`, `"2"` & `"6.0"`, `"5"` | `"5 minutes"` (`Set out...`), `"25 minutes"` (`Hold...`) | Passed |
+| `feature2_calculateTruckEta_rejectsNegativeOrBlankInput` | ETA Error | `"-1.0"`, `""` | `success = false` | Passed |
+| `feature3_evaluateTruckLoad_calculatesCapacityAndDensity` | Truck Load | `"50"`, `"2"` & `"90"`, `"3"` | `"50% free capacity"`, `"Critical / Near Full"` | Passed |
+| `feature3_evaluateTruckLoad_validatesRangeAndTrips` | Load Error | `"120"`, `"-2"` | `success = false` | Passed |
 
 ---
 
 ## 7. Individual Member Contributions & 10-Minute Presentation Split (2 min / member)
 
-Every member owns **both the XML layout and Kotlin logic/event handling** for one distinct module so all 5 members can explain their own source code and live-demo it within the 10-minute exam limit:
-
-| Member | Assigned Module | Exact XML & Kotlin Code Ownership | Live Demonstration Part (~2 min) |
-| :--- | :--- | :--- | :--- |
-| **1. Balgemino, Raffy L.** | **Resident & Driver Registration (`Sign-Up`)** | `activity_main.xml` (`sectionSignUp`), `GttmsLogic.registerAccount()`, `MainActivity.kt` (`btnSignUp.setOnClickListener`, `wireOtpAutoAdvance()`, `clearSignUpForm()`) | Walks through `sectionSignUp` XML + OTP validation, demonstrates an invalid OTP/mismatch error, then registers a new Resident or Driver account. |
-| **2. Bermas, Joshua Aaron D.** | **Role-Based Login & Guest Mode (`Login`)** | `activity_main.xml` (`sectionLogin`), `GttmsLogic.kt` (`UserRole`, `authenticateUser()`, `buildGuestSession()`), `MainActivity.kt` (`btnLogin`, `btnContinueGuest`, `styleRoleChips()`) | Walks through `sectionLogin` XML + auth logic, tests wrong-password validation, and logs in with the newly registered account + `Guest` mode. |
-| **3. Masilang, Ian Christopher D.** | **Map Route Tracking (Resident & Driver)** | `activity_main.xml` (`tabMap`), `GttmsLogic.kt` (`routeAStops`, `routeSnapshotFor()`, `advanceDriverStop()`), `MainActivity.kt` (`btnStartRoute`, `btnMarkCollected`, `btnReportIssue`, `renderMapTab()`) | Shows Resident `Truck 17` pop-up (`10 Minutes`, `Truck Is 50% Full`), then logs in as Driver (`driver / truck17`) -> `Start Route` -> `Mark As Collected` -> `Report Issue`. |
-| **4. Matias, Eugene Gabriel C.** | **7-Day Schedule & Bottom Navigation** | `activity_main.xml` (`tabSchedule` & `layoutBottomNav`) + `item_schedule_upcoming.xml`, `GttmsLogic.kt` (`MainTab`, `ScheduleDay`, `weekSchedule`), `MainActivity.kt` (`renderBottomBar()`, `renderScheduleTab()`, `daySquare0..6`) | Taps days `1 SUN`–`7 SAT` to show dynamic `CURRENT` vs `COMING UP` cards, and explains Resident waste schedule vs Driver `Route A` + `View Route`. |
-| **5. Pegarro, Sapphaira Clhoe M.** | **Role Settings, Dark Mode & QA Testing** | `activity_main.xml` (`tabSettings`), `GttmsLogic.kt` (`avatarForName()`, `alertLeadOptions`), `MainActivity.kt` (`renderSettingsTab()`, `btnSettingsEdit`, `rowAlertLead`, `updateSwitch()`), and `GttmsLogicTest.kt` | Demos `Edit` profile dialog, Resident `SMS`/`When to Alert?`, Guest `"Login to Access"` overlay, `Dark Mode` toggle, `Log Out`, and the 6 passing JUnit tests. |
+| Member | Code Ownership (XML + Kotlin) | Live Explanation & Demo (~2 min each) |
+| :--- | :--- | :--- |
+| **1. Balgemino, Raffy L.** | `activity_main.xml` Header & Feature 1 UI (`etResidentName`, `etPickupSpot`, `etMobileNumber`, `btnRegisterResident`, `tvResidentOutput`) + `GttmsLogic.registerResident()` | Introduces GTTMS West Bank Road purpose, walks through Feature 1 XML + Kotlin, and live-demos Resident Registration (`Maria Santos`, `C`, `09171234567`). |
+| **2. Bermas, Joshua Aaron D.** | Shared XML structure (`ScrollView`, `LinearLayout`, `bg_input.xml`, `bg_output.xml`, `bg_button_primary.xml`) & `MainActivity.onCreate` `findViewById()` setup | Explains how the single-screen `LinearLayout` XML follows the exam specification cleanly without multi-screen clutter and shows invalid input handling (`Spot Z`). |
+| **3. Masilang, Ian Christopher D.** | Feature 2 UI (`etDistanceKm`, `etStopDelayMinutes`, `btnComputeEta`, `tvEtaOutput`) + `GttmsLogic.calculateTruckEta()` + `btnComputeEta.setOnClickListener` | Walks through ETA distance/speed math (`18 km/h`) and live-demos both urgent (`0.9 km`, `2 min`) and hold (`6.0 km`, `5 min`) ETA advisories. |
+| **4. Matias, Eugene Gabriel C.** | Feature 3 UI (`etTruckLoadPercent`, `etRoundTrips`, `btnEvaluateLoad`, `tvLoadOutput`) + `GttmsLogic.evaluateTruckLoad()` + `btnEvaluateLoad.setOnClickListener` | Explains truck capacity math (`100 - fillPercent`), density classification tiers, and live-demos `50%` (Moderate) vs `90%` (Critical / Unload). |
+| **5. Pegarro, Sapphaira Clhoe M.** | Unit Testing & Documentation (`GttmsLogicTest.kt` all 6 JUnit tests + submission ZIP/PDF compilation) | Presents the 6 passing JUnit test cases, walks through boundary validations, and summarizes project verification (`assembleDebug testDebugUnitTest`). |
 
 ---
 
 ## 8. References and Acknowledgments
-- **Approved Capstone System:** *GTTMS: Real-Time Garbage Truck Tracking and Management System for West Bank Road, Barangay San Andres, Cainta* (Group 01 Research Paper & `MihoWyllt/GTTMS-APP` UI/UX Reference).
-- **Android Documentation:** Android Developers — `LinearLayout`, `EditText`, `Button`, `TextView`, `AppCompatActivity`, and `View.setOnClickListener` Reference (https://developer.android.com/).
-- **Prototype Source Repository:** `MihoWyllt/GTTMS-FinalExam` (https://github.com/MihoWyllt/GTTMS-FinalExam).
+- **Approved Capstone System:** *GTTMS: Real-Time Garbage Truck Tracking and Management System for West Bank Road, Barangay San Andres, Cainta* (Group 01 Research Manuscript).
+- **Android Documentation:** Android Developers — `LinearLayout`, `EditText`, `Button`, `TextView`, `AppCompatActivity`, and `View.setOnClickListener` (https://developer.android.com/).
+- **Prototype Repository:** https://github.com/MihoWyllt/GTTMS-FinalExam

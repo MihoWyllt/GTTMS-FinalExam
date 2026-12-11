@@ -1,116 +1,71 @@
 package com.gttms.finalexam
 
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GttmsLogicTest {
 
     @Test
-    fun feature1_registerResident_andDriver_acceptValidInputs() {
-        val (resident, resMsg) = GttmsLogic.registerAccount(
-            usernameInput = "juan2026",
-            passwordInput = "secret123",
-            confirmPasswordInput = "secret123",
-            phoneInput = "9171234567",
-            otpInput = "4821",
-            role = UserRole.RESIDENT,
-        )
-        assertNotNull(resident)
-        assertEquals(UserRole.RESIDENT, resident?.role)
-        assertTrue(resMsg.contains("registered"))
-
-        val (driver, drvMsg) = GttmsLogic.registerAccount(
-            usernameInput = "driver_rey",
-            passwordInput = "route777",
-            confirmPasswordInput = "route777",
-            phoneInput = "9187654321",
-            otpInput = "1029",
-            role = UserRole.DRIVER,
-            existingAccounts = listOfNotNull(resident),
-        )
-        assertNotNull(driver)
-        assertEquals(UserRole.DRIVER, driver?.role)
-        assertTrue(drvMsg.contains("Driver"))
+    fun feature1_registerResident_acceptsValidInputAndMapsSpot() {
+        val result = GttmsLogic.registerResident("Maria Santos", "c", "09171234567")
+        assertTrue(result.success)
+        assertTrue(result.summaryText.contains("Maria Santos"))
+        assertTrue(result.summaryText.contains("Cup Street"))
     }
 
     @Test
-    fun feature1_registerAccount_rejectsInvalidOtpOrMismatch() {
-        val (mismatch, mismatchMsg) = GttmsLogic.registerAccount(
-            usernameInput = "maria",
-            passwordInput = "secret123",
-            confirmPasswordInput = "different",
-            phoneInput = "9171234567",
-            otpInput = "1234",
-            role = UserRole.RESIDENT,
-        )
-        assertNull(mismatch)
-        assertTrue(mismatchMsg.contains("do not match"))
+    fun feature1_registerResident_rejectsInvalidSpotOrMobile() {
+        val badSpot = GttmsLogic.registerResident("Maria Santos", "Z", "09171234567")
+        assertFalse(badSpot.success)
+        assertTrue(badSpot.summaryText.contains("Invalid pick-up spot"))
 
-        val (badOtp, otpMsg) = GttmsLogic.registerAccount(
-            usernameInput = "maria",
-            passwordInput = "secret123",
-            confirmPasswordInput = "secret123",
-            phoneInput = "9171234567",
-            otpInput = "12a",
-            role = UserRole.DRIVER,
-        )
-        assertNull(badOtp)
-        assertTrue(otpMsg.contains("4-digit"))
+        val badPhone = GttmsLogic.registerResident("Maria Santos", "B", "12345")
+        assertFalse(badPhone.success)
+        assertTrue(badPhone.summaryText.contains("11-digit"))
     }
 
     @Test
-    fun feature2_login_acceptsRegisteredResidentDriverAndGuest() {
-        val resAccount = RegisteredAccount("juan2026", "secret123", "+639171234567", UserRole.RESIDENT)
-        val drvAccount = RegisteredAccount("driver_rey", "route777", "+639187654321", UserRole.DRIVER)
+    fun feature2_calculateTruckEta_computesTravelPlusDelayAndAdvice() {
+        val nearResult = GttmsLogic.calculateTruckEta("0.9", "2")
+        assertTrue(nearResult.success)
+        assertTrue(nearResult.summaryText.contains("5 minutes"))
+        assertTrue(nearResult.summaryText.contains("Set out garbage bags now"))
 
-        val resAuth = GttmsLogic.authenticateUser("juan2026", "secret123", UserRole.RESIDENT, listOf(resAccount, drvAccount))
-        assertTrue(resAuth.success)
-        assertEquals("Verified Resident", resAuth.subtitle)
-
-        val drvAuth = GttmsLogic.authenticateUser("driver_rey", "route777", UserRole.DRIVER, listOf(resAccount, drvAccount))
-        assertTrue(drvAuth.success)
-        assertEquals("Driver 1 | Truck 3", drvAuth.subtitle)
-
-        val guestAuth = GttmsLogic.buildGuestSession()
-        assertTrue(guestAuth.success)
-        assertEquals(UserRole.GUEST, guestAuth.role)
-        assertEquals("Guest67", guestAuth.displayName)
+        val farResult = GttmsLogic.calculateTruckEta("6.0", "5")
+        assertTrue(farResult.success)
+        assertTrue(farResult.summaryText.contains("25 minutes"))
+        assertTrue(farResult.summaryText.contains("Hold garbage"))
     }
 
     @Test
-    fun feature2_login_rejectsWrongRoleOrPassword() {
-        val wrongPass = GttmsLogic.authenticateUser("driver", "wrongpass", UserRole.DRIVER)
-        assertFalse(wrongPass.success)
+    fun feature2_calculateTruckEta_rejectsNegativeOrBlankInput() {
+        val negative = GttmsLogic.calculateTruckEta("-1.0", "2")
+        assertFalse(negative.success)
 
-        val wrongRole = GttmsLogic.authenticateUser("driver", "truck17", UserRole.RESIDENT)
-        assertFalse(wrongRole.success)
+        val nonNumeric = GttmsLogic.calculateTruckEta("", "2")
+        assertFalse(nonNumeric.success)
     }
 
     @Test
-    fun feature3_driverRouteAdvancesAndUpdatesResidentSnapshot() {
-        val startSnap = GttmsLogic.routeSnapshotFor(2)
-        assertEquals("C", startSnap.currentStop.code)
-        assertEquals(40, startSnap.percentComplete)
+    fun feature3_evaluateTruckLoad_calculatesCapacityAndDensity() {
+        val moderate = GttmsLogic.evaluateTruckLoad("50", "2")
+        assertTrue(moderate.success)
+        assertTrue(moderate.summaryText.contains("50% free capacity"))
+        assertTrue(moderate.summaryText.contains("Moderate Waste Density"))
 
-        val nextSnap = GttmsLogic.advanceDriverStop(2)
-        assertEquals("D", nextSnap.currentStop.code)
-        assertEquals(60, nextSnap.percentComplete)
-        assertEquals("3 of 5 stops collected", nextSnap.stopsSummary)
-
-        val cycleWrap = GttmsLogic.advanceDriverStop(4)
-        assertTrue(cycleWrap.completedCycle)
-        assertEquals(2, cycleWrap.currentStopIndex)
+        val critical = GttmsLogic.evaluateTruckLoad("90", "3")
+        assertTrue(critical.success)
+        assertTrue(critical.summaryText.contains("Critical / Near Full"))
+        assertTrue(critical.summaryText.contains("dumpsite unload"))
     }
 
     @Test
-    fun feature3_scheduleAndAvatarHelpersMatchGttmsApp() {
-        assertEquals(7, GttmsLogic.weekSchedule.size)
-        assertEquals("GENERAL WASTE", GttmsLogic.weekSchedule[0].wasteOrRouteTitle)
-        assertEquals("DD", GttmsLogic.avatarForName("Dog Driver"))
-        assertEquals("JU", GttmsLogic.avatarForName("juan2026"))
+    fun feature3_evaluateTruckLoad_validatesRangeAndTrips() {
+        val overLimit = GttmsLogic.evaluateTruckLoad("120", "1")
+        assertFalse(overLimit.success)
+
+        val negativeTrips = GttmsLogic.evaluateTruckLoad("40", "-2")
+        assertFalse(negativeTrips.success)
     }
 }
