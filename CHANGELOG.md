@@ -14,7 +14,7 @@ Version history for the **Mobile Application Development Final Exam Prototype** 
   1. **Feature 1 — Resident Registration (`GttmsLogic.registerResident`)**: `etResidentName`, `etPickupSpot`, `etMobileNumber`, `btnRegisterResident`, `tvResidentOutput`.
   2. **Feature 2 — Collection Arrival Estimator (`GttmsLogic.calculateTruckEta`)**: `etDistanceKm`, `etStopDelayMinutes`, `btnComputeEta`, `tvEtaOutput`.
   3. **Feature 3 — Truck Load & Waste Density Check (`GttmsLogic.evaluateTruckLoad`)**: `etTruckLoadPercent`, `etRoundTrips`, `btnEvaluateLoad`, `tvLoadOutput`.
-- Simplified `MainActivity.kt` (~60 lines of clean `findViewById()` and `setOnClickListener` bindings) and rewrote `GttmsLogicTest.kt` (6/6 JUnit tests passing).
+- Simplified `MainActivity.kt` (~60 lines of clean `findViewById()` and `setOnClickListener` bindings) and rewrote `GttmsLogicValidate.kt` (6/6 JUnit tests passing).
 - Updated `FINAL_EXAM_DOCUMENTATION.md` and `Group01_GTTMS_Documentation` (Google Docs) to match the clean PDF-compliant prototype.
 
 ---

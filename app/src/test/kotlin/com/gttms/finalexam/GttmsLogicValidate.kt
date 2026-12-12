@@ -4,7 +4,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class GttmsLogicTest {
+class GttmsLogicValidate {
 
     @Test
     fun feature1_registerResident_acceptsValidInputAndMapsSpot() {

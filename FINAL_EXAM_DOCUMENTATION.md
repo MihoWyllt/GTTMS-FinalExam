@@ -56,9 +56,9 @@
 
 ---
 
-## 6. Source Code Overview & Testing Results (`GttmsLogicTest.kt`)
+## 6. Source Code Overview & Testing Results (`GttmsLogicValidate.kt`)
 
-- **Project Files:** `activity_main.xml` (single `ScrollView` + `LinearLayout`), `MainActivity.kt` (`findViewById()` & `setOnClickListener`), `GttmsLogic.kt` (IPO functions), and `GttmsLogicTest.kt` (unit tests).
+- **Project Files:** `activity_main.xml` (single `ScrollView` + `LinearLayout`), `MainActivity.kt` (`findViewById()` & `setOnClickListener`), `GttmsLogic.kt` (IPO functions), and `GttmsLogicValidate.kt` (unit validation tests).
 - **Gradle Verification:** `.\gradlew.bat assembleDebug testDebugUnitTest` — **BUILD SUCCESSFUL (0 failures, 6/6 unit tests passed)**.
 
 | Test Case | Feature | Sample Input | Expected Output | Status |
@@ -80,7 +80,7 @@
 | **2. Bermas, Joshua Aaron D.** | Shared XML structure (`ScrollView`, `LinearLayout`, `bg_input.xml`, `bg_output.xml`, `bg_button_primary.xml`) & `MainActivity.onCreate` `findViewById()` setup | Explains how the single-screen `LinearLayout` XML follows the exam specification cleanly without multi-screen clutter and shows invalid input handling (`Spot Z`). |
 | **3. Masilang, Ian Christopher D.** | Feature 2 UI (`etDistanceKm`, `etStopDelayMinutes`, `btnComputeEta`, `tvEtaOutput`) + `GttmsLogic.calculateTruckEta()` + `btnComputeEta.setOnClickListener` | Walks through ETA distance/speed math (`18 km/h`) and live-demos both urgent (`0.9 km`, `2 min`) and hold (`6.0 km`, `5 min`) ETA advisories. |
 | **4. Matias, Eugene Gabriel C.** | Feature 3 UI (`etTruckLoadPercent`, `etRoundTrips`, `btnEvaluateLoad`, `tvLoadOutput`) + `GttmsLogic.evaluateTruckLoad()` + `btnEvaluateLoad.setOnClickListener` | Explains truck capacity math (`100 - fillPercent`), density classification tiers, and live-demos `50%` (Moderate) vs `90%` (Critical / Unload). |
-| **5. Pegarro, Sapphaira Clhoe M.** | Unit Testing & Documentation (`GttmsLogicTest.kt` all 6 JUnit tests + submission ZIP/PDF compilation) | Presents the 6 passing JUnit test cases, walks through boundary validations, and summarizes project verification (`assembleDebug testDebugUnitTest`). |
+| **5. Pegarro, Sapphaira Clhoe M.** | Unit Testing & Documentation (`GttmsLogicValidate.kt` all 6 JUnit validation tests + submission ZIP/PDF compilation) | Presents the 6 passing JUnit validation cases, walks through boundary validations, and summarizes project verification (`assembleDebug testDebugUnitTest`). |
 
 ---
 
