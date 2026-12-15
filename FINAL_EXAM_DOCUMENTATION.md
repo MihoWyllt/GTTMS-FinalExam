@@ -52,14 +52,14 @@ This feature accepts the truck's current fill percentage (`0` to `100%`) and the
 
 ## 5. Application Screenshots
 
-Run `GTTMS-FinalExam` on an Android Emulator or physical Android device and place captured screenshots inside the corresponding table rows below before exporting to PDF.
+Screenshots captured from `GTTMS-FinalExam` running on an Android Emulator (`Medium_Phone_API_37.0`) verifying initial layout, Feature 1, Features 2 and 3, and input validation handling are presented below.
 
-| No. | Test Scenario & Sample Inputs | Screenshot Placeholder |
+| No. | Test Scenario & Sample Inputs | Captured Screenshot |
 | :--- | :--- | :--- |
-| **5.1** | **Initial Interface (Clean Single Screen)** — Default view showing header logo, empty fields, and default output placeholders. | `[Paste Screenshot 5.1 Here]` |
-| **5.2** | **Feature 1 Output (Resident Registration)** — Resident Name: `Maria Santos`, Spot: `C`, Mobile: `09171234567` mapped to `Cup Street, West Bank Rd.`. | `[Paste Screenshot 5.2 Here]` |
-| **5.3** | **Features 2 & 3 Output (ETA & Truck Load)** — Distance: `0.9`, Delay: `2` (`5 minutes` ETA); Truck Fill: `50`, Trips: `2` (`50% free capacity`, `Moderate Waste Density`). | `[Paste Screenshot 5.3 Here]` |
-| **5.4** | **Input Validation Handling** — Error output triggered by invalid Spot `Z`, invalid phone `12345`, negative distance `-1.0`, or Fill `120%`. | `[Paste Screenshot 5.4 Here]` |
+| **5.1** | **Initial Interface (Clean Single Screen)** — Default view showing header logo, empty fields, and default output placeholders. | ![Screenshot 5.1](screenshots/screenshot_5_1.png) |
+| **5.2** | **Feature 1 Output (Resident Registration)** — Resident Name: `Maria Santos`, Spot: `C`, Mobile: `09171234567` mapped to `Cup Street, West Bank Rd.`. | ![Screenshot 5.2](screenshots/screenshot_5_2.png) |
+| **5.3** | **Features 2 & 3 Output (ETA & Truck Load)** — Distance: `0.9`, Delay: `2` (`5 minutes` ETA); Truck Fill: `50`, Trips: `2` (`50% free capacity`, `Moderate Waste Density`). | ![Screenshot 5.3](screenshots/screenshot_5_3.png) |
+| **5.4** | **Input Validation Handling** — Validation errors triggered across Features 1–3 by invalid Spot `Z`, blank distance, and Truck Fill `120%`. | ![Screenshot 5.4](screenshots/screenshot_5_4.png) |
 
 ---
 
